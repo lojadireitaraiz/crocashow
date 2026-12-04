@@ -506,3 +506,12 @@ p { margin: 0 0 var(--sp-4); }
 .flavor img { background: #fff; }
 .gallery__main img[src*="/embalagens/"] { animation-name: kenburns-soft; }
 @keyframes kenburns-soft { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+/* Mobile: evita rolagem lateral e garante toques confortáveis */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video { max-width: 100%; height: auto; }
+@media (max-width: 860px) {
+  .product__grid, .how, .kit { grid-template-columns: minmax(0, 1fr); }
+  .product__grid > *, .how > *, .kit > * { min-width: 0; }
+  input, select, textarea { font-size: 16px; }
+}
