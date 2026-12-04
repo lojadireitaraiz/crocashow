@@ -2,7 +2,7 @@
 // Regras preservadas:
 // - Os 7 sabores de Morango continuam em public/cart/cart-core.js (KITS) e na página inicial (/).
 // - Os 10 novos produtos têm registros próprios com todos os 18 campos comerciais e técnicos.
-// - Preços são explicitamente marcados como "temporario_teste" (nunca copiando R$ 35,89 do morango como definitivo).
+// - Preços são explicitamente marcados como "temporario_teste" (nunca copiando R$ 38,24 do morango como definitivo).
 // - Campos técnicos não confirmados (ingredientes, tabela nutricional, alergênicos, validade, conservação e preparo da uva no Grape Noir) permanecem como null / pendentes de cadastro oficial.
 
 export type CatalogCategory = "Frutas com Chocolate" | "Nuts & Tâmaras" | "Frutas & Iogurte";
@@ -143,7 +143,7 @@ export const STRAWBERRY_CLASSIC = {
   image: "/croca/embalagens/linha-completa.webp?v=3",
   category: "Linha Clássica",
   weight: "250 g",
-  pixPriceLabel: "R$ 30,51",
+  pixPriceLabel: "R$ 32,50",
   oldPriceLabel: "R$ 57,08",
 } as const;
 

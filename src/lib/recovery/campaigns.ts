@@ -247,7 +247,7 @@ export function computeMaxAllowedDiscountPct(
     .map((i) => ({ item: findCatalogItem(i.id), qty: Math.max(0, Math.floor(i.qty)) }))
     .filter((l): l is { item: CatalogItem; qty: number } => l.item !== null && l.qty > 0);
 
-  const fallbackPrice = CATALOG[0]?.price ?? 35.89;
+  const fallbackPrice = CATALOG[0]?.price ?? 38.24;
   const subtotal = validLines.length
     ? validLines.reduce((sum, l) => sum + l.item.price * l.qty, 0)
     : fallbackPrice;

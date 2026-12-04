@@ -21,8 +21,8 @@ describe("TikTok checkout events", () => {
     vi.stubGlobal("window", { ttq: { track } });
     const props = {
       currency: "BRL" as const,
-      value: 107.67,
-      contents: [{ content_id: "croca-leite", content_type: "product" as const, content_name: "Crocá (Ao Leite · 250 g)", price: 35.89, quantity: 3 }],
+      value: 114.72,
+      contents: [{ content_id: "croca-leite", content_type: "product" as const, content_name: "Crocá (Ao Leite · 250 g)", price: 38.24, quantity: 3 }],
     };
     trackTikTokBrowser("AddPaymentInfo", "payinfo-1", props);
     const payload = buildTikTokPayload("AddPaymentInfo", "payinfo-1", props, "https://store.example/checkout", {});

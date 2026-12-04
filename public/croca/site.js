@@ -52,7 +52,7 @@
   function syncOfferPricing(animate) {
     if (!activeFlavor) return;
     const name = activeFlavor.dataset.name || "Ao Leite";
-    const unitPrice = Number(activeFlavor.dataset.price) || 35.89;
+    const unitPrice = Number(activeFlavor.dataset.price) || 38.24;
     const unitOldPrice = Number(activeFlavor.dataset.old) || 57.08;
     const current = computeOffer(unitPrice, unitOldPrice, activePacks);
     const grams = activePacks * 250;

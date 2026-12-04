@@ -833,7 +833,7 @@ function RecoveryAdminPage() {
             <div className="mt-4 rounded-lg border border-[#f2dfd4] bg-[#fff8f1] p-3.5 text-xs">
               Desconto máximo permitido agora sem romper a margem mínima:{" "}
               <strong className="tabular-nums text-[#a6192e]">{data.maxSafeDiscountPct}% OFF</strong> por pacote de
-              250 g (R$ 35,89).
+              250 g (R$ 38,24).
             </div>
 
             <form onSubmit={saveSettingsDraft} className="mt-5 grid gap-4 sm:grid-cols-2">

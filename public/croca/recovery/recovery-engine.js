@@ -73,7 +73,7 @@ function getCartCount(cart) {
 }
 
 function getCartSubtotalApprox(cart) {
-  return Math.round(getCartCount(cart) * 35.89 * 100) / 100;
+  return Math.round(getCartCount(cart) * 38.24 * 100) / 100;
 }
 
 function hasPurchasedLocally() {
@@ -267,7 +267,7 @@ function initRecoveryEngine() {
       saveCart(updatedCart);
 
       const finalItemCount = getCartCount(updatedCart);
-      const approxSubtotal = Math.round(finalItemCount * 35.89 * 100) / 100;
+      const approxSubtotal = Math.round(finalItemCount * 38.24 * 100) / 100;
       const approxDiscount = Math.round(approxSubtotal * (Number(data.discountPct || 0) / 100) * 100) / 100;
 
       sendEvent("offer_accepted", {

@@ -17,7 +17,7 @@ export { KITS, COUPONS, FREE_SHIPPING_MIN, FLAT_SHIPPING, findKit, summarize, fo
 const round2 = (n) => Math.round(n * 100) / 100;
 
 export const DEFAULT_COUPON = "PRIMEIRA15";
-export const UNIT_PRICE = KITS[0]?.price ?? 35.89;
+export const UNIT_PRICE = KITS[0]?.price ?? 38.24;
 export const PACK_GRAMS = 250;
 
 export function formatWeight(grams) {

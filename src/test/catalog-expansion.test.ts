@@ -55,8 +55,8 @@ describe("Crocá 10-product catalog expansion", () => {
       expect(product.experienceCards).toHaveLength(3);
       expect(product.howItIsMade.steps).toHaveLength(4);
 
-      // Temporary test pricing must NEVER silently copy strawberry R$ 35.89
-      expect(product.promoPrice).not.toBe(35.89);
+      // Temporary test pricing must NEVER silently copy strawberry R$ 38.24
+      expect(product.promoPrice).not.toBe(38.24);
       expect(product.priceStatus).toBe("temporario_teste");
       expect(product.weightStatus).toBe("referencia_teste");
 
@@ -138,7 +138,7 @@ describe("Crocá 10-product catalog expansion", () => {
     mixed = addItem(mixed, "croca-pistachio-dark", 2);
     const mixedSummary = summarize(mixed, { coupon: "PRIMEIRA15", cep: "01310000" });
     expect(mixedSummary.count).toBe(3);
-    expect(mixedSummary.subtotal).toBe(Math.round((35.89 + 49.9 * 2) * 100) / 100);
+    expect(mixedSummary.subtotal).toBe(Math.round((38.24 + 49.9 * 2) * 100) / 100);
     expect(mixedSummary.freeShipping).toBe(true);
     expect(mixedSummary.shipping).toBe(0);
 

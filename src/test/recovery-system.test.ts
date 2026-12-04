@@ -256,10 +256,10 @@ describe("Smart Exit & Recovery — Server Discounts, Margin Guardrails, Anti-Ab
 
   it("enforces minimum margin guardrail and prevents discounts that violate unit cost floor", () => {
     const strictSettings = { ...DEFAULT_RECOVERY_SETTINGS, unitCostBrl: 20, minMarginPct: 40, maxDiscountPct: 25 };
-    // At R$ 35.89 with unit cost R$ 20 and min margin 40%, min net price = 20 / 0.6 = R$ 33.33 => max ~7.1% OFF
+    // At R$ 38.24 with unit cost R$ 20 and min margin 40%, min net price = 20 / 0.6 = R$ 33.33 => max ~12.8% OFF
     const maxSafe = computeMaxAllowedDiscountPct([{ id: "croca-leite", qty: 1 }], strictSettings);
-    expect(maxSafe).toBeGreaterThan(6.5);
-    expect(maxSafe).toBeLessThanOrEqual(7.2);
+    expect(maxSafe).toBeGreaterThan(12.5);
+    expect(maxSafe).toBeLessThanOrEqual(13);
 
     const guarded = enforceMarginGuardrail(15, [{ id: "croca-leite", qty: 1 }], strictSettings);
     expect(guarded.cappedByMargin).toBe(true);
@@ -287,7 +287,7 @@ describe("Smart Exit & Recovery — Server Discounts, Margin Guardrails, Anti-Ab
     expect(validRes.valid).toBe(true);
     if (validRes.valid) {
       expect(validRes.discountPct).toBe(8);
-      expect(validRes.discountCents).toBe(Math.round(7178 * 0.08));
+      expect(validRes.discountCents).toBe(Math.round(7648 * 0.08));
     }
 
     // Tampered signature is rejected
@@ -420,7 +420,7 @@ describe("Smart Exit & Recovery — Server Discounts, Margin Guardrails, Anti-Ab
       promoCode: "CROCA-C4-1234",
       method: "pix",
       status: "PENDING",
-      grossBrl: 71.78,
+      grossBrl: 76.48,
       discountBrl: 5.74,
       shippingBrl: 0,
       netBrl: 66.04,

@@ -91,8 +91,8 @@ describe("liberpay adapter", () => {
 
   it("builds a complete Pix charge body from server-priced order", () => {
     const order: PricedOrder = {
-      products: [{ code: "croca-leite", name: "Crocá Ao Leite 250g", unit_price: 3589, quantity: 2 }],
-      totals: { products: 7178, shipping: 0, discount: 0, total: 7178, currency: "BRL" },
+      products: [{ code: "croca-leite", name: "Crocá Ao Leite 250g", unit_price: 3824, quantity: 2 }],
+      totals: { products: 7648, shipping: 0, discount: 0, total: 7648, currency: "BRL" },
     };
     const input: ChargeInput = {
       customer: {
@@ -114,8 +114,8 @@ describe("liberpay adapter", () => {
     };
 
     const body = liberPayPixBody(order, input, "PS12345", "https://loja.example.com/api/public/vizzionpay-webhook");
-    expect(body.amount).toBe(7178);
-    expect(body.amountInReais).toBe(71.78);
+    expect(body.amount).toBe(7648);
+    expect(body.amountInReais).toBe(76.48);
     expect(body.paymentMethod).toBe("pix");
     expect(body.customer.document).toEqual({ number: "12345678901", type: "cpf" });
     expect(body.shipping.address.state).toBe("SP");

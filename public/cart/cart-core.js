@@ -8,20 +8,20 @@ export const PRODUCT_NAME = "Crocá";
 // Crocá: morango liofilizado drageado, pacote de 250 g. Preços do anúncio original (TikTok Shop, 28/11/2026).
 const IMG = "/croca/embalagens/";
 export const KITS = [
-  { id: "croca-leite", option: "Ao Leite", title: "Ao Leite", packs: 1, dose: "250 g", price: 35.89, oldPrice: 57.08, image: IMG + "leite.webp" },
-  { id: "croca-branco", option: "Branco", title: "Branco", packs: 1, dose: "250 g", price: 35.89, oldPrice: 62.37, image: IMG + "branco.webp" },
-  { id: "croca-rubi", option: "Rubi", title: "Rubi", packs: 1, dose: "250 g", price: 35.89, oldPrice: 62.37, image: IMG + "rubi.webp" },
-  { id: "croca-limao", option: "Limão Siciliano", title: "Limão Siciliano", packs: 1, dose: "250 g", price: 35.89, oldPrice: 62.37, image: IMG + "limao.webp" },
-  { id: "croca-70", option: "70% Cacau", title: "70% Cacau", packs: 1, dose: "250 g", price: 35.89, oldPrice: 58.14, image: IMG + "70-cacau.webp" },
-  { id: "croca-zero-preto", option: "Preto Zero Açúcar & Vegano", title: "Preto Zero Açúcar & Vegano", packs: 1, dose: "250 g", price: 35.89, oldPrice: 66.6, image: IMG + "zero-preto.webp" },
-  { id: "croca-zero-branco", option: "Branco Zero Açúcar & Vegano", title: "Branco Zero Açúcar & Vegano", packs: 1, dose: "250 g", price: 35.89, oldPrice: 66.6, image: IMG + "zero-branco.webp" },
+  { id: "croca-leite", option: "Ao Leite", title: "Ao Leite", packs: 1, dose: "250 g", price: 38.24, oldPrice: 57.08, image: IMG + "leite.webp" },
+  { id: "croca-branco", option: "Branco", title: "Branco", packs: 1, dose: "250 g", price: 38.24, oldPrice: 62.37, image: IMG + "branco.webp" },
+  { id: "croca-rubi", option: "Rubi", title: "Rubi", packs: 1, dose: "250 g", price: 38.24, oldPrice: 62.37, image: IMG + "rubi.webp" },
+  { id: "croca-limao", option: "Limão Siciliano", title: "Limão Siciliano", packs: 1, dose: "250 g", price: 38.24, oldPrice: 62.37, image: IMG + "limao.webp" },
+  { id: "croca-70", option: "70% Cacau", title: "70% Cacau", packs: 1, dose: "250 g", price: 38.24, oldPrice: 58.14, image: IMG + "70-cacau.webp" },
+  { id: "croca-zero-preto", option: "Preto Zero Açúcar & Vegano", title: "Preto Zero Açúcar & Vegano", packs: 1, dose: "250 g", price: 38.24, oldPrice: 66.6, image: IMG + "zero-preto.webp" },
+  { id: "croca-zero-branco", option: "Branco Zero Açúcar & Vegano", title: "Branco Zero Açúcar & Vegano", packs: 1, dose: "250 g", price: 38.24, oldPrice: 66.6, image: IMG + "zero-branco.webp" },
 ];
 
 // Order bump offered on the checkout payment step (one per order): mais um pacote Rubi, pelo mesmo preço do site.
-export const BUMP = { id: "bump-1", option: "Oferta", title: "+1 pacote Rubi", packs: 1, dose: "250 g", price: 35.89, oldPrice: 62.37, image: IMG + "rubi.webp" };
+export const BUMP = { id: "bump-1", option: "Oferta", title: "+1 pacote Rubi", packs: 1, dose: "250 g", price: 38.24, oldPrice: 62.37, image: IMG + "rubi.webp" };
 
 // Expansão do catálogo: 10 novos produtos individuais com preço temporário apenas para teste
-// (dados comerciais e técnicos pendentes de cadastro oficial; nunca copia R$ 35,89 do morango como definitivo).
+// (dados comerciais e técnicos pendentes de cadastro oficial; nunca copia R$ 38,24 do morango como definitivo).
 const PROD_IMG = "/croca/produtos/";
 export const CATALOG_PRODUCTS = [
   { id: "croca-raspberry-white", slug: "raspberry-white", option: "Raspberry White", title: "Raspberry White", packs: 1, dose: "250 g (teste)", price: 42.9, oldPrice: 64.9, image: PROD_IMG + "raspberry-white.webp", isTemporaryTestPrice: true },

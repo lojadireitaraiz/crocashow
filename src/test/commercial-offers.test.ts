@@ -52,10 +52,10 @@ describe("commercial offers — pricing parity with cart-core", () => {
     expect(tiers.map((t: { qty: number }) => t.qty)).toEqual([1, 2, 3]);
     expect(tiers[0].pricing.freeShipping).toBe(false);
     expect(tiers[1].pricing.freeShipping).toBe(false);
-    expect(tiers[1].pricing.subtotal).toBe(71.78);
+    expect(tiers[1].pricing.subtotal).toBe(76.48);
     expect(tiers[2].pricing.freeShipping).toBe(true);
-    expect(tiers[2].pricing.subtotal).toBe(107.67);
-    expect(tiers[2].pricing.totalWithCoupon).toBe(91.52);
+    expect(tiers[2].pricing.subtotal).toBe(114.72);
+    expect(tiers[2].pricing.totalWithCoupon).toBe(97.51);
   });
 
   it("computes post-add-to-cart weight upgrade tiers (250 g, 500 g, 1,25 kg, 2,5 kg)", () => {
@@ -69,7 +69,7 @@ describe("commercial offers — pricing parity with cart-core", () => {
     expect(weights[2].deltaPacks).toBe(4);
     expect(weights[2].pricing.freeShipping).toBe(true);
     expect(weights[3].deltaPacks).toBe(9);
-    expect(weights[3].pricing.subtotal).toBe(358.9);
+    expect(weights[3].pricing.subtotal).toBe(382.4);
   });
 });
 
@@ -86,7 +86,7 @@ describe("custom kit builder", () => {
     expect(complete.remaining).toBe(0);
     expect(complete.isComplete).toBe(true);
     expect(complete.pricing.freeShipping).toBe(true);
-    expect(complete.pricing.subtotal).toBe(107.67);
+    expect(complete.pricing.subtotal).toBe(114.72);
   });
 
   it("ignores unknown SKU IDs cleanly", () => {

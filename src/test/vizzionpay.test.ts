@@ -29,11 +29,11 @@ describe("VizzionPay Pix charge", () => {
     expect(card.products.map((product) => product.name)).toEqual(expected);
   });
 
-  it("1 pacote + frete is charged R$45,79 with R$9,90 shipping", () => {
+  it("1 pacote + frete is charged R$48,14 with R$9,90 shipping", () => {
     const body = pixReceiveBody(buildOrder([{ id: "croca-leite", qty: 1 }], { cep: "01310100" }), input, "PS1", hook);
-    expect(body.amount).toBe(45.79);
+    expect(body.amount).toBe(48.14);
     expect(body.shippingFee).toBe(9.9);
-    expect(recompute(body)).toBe(45.79);
+    expect(recompute(body)).toBe(48.14);
     expect(body.callbackUrl).toBe(hook);
     expect(body.identifier).toBe("PS1");
   });
@@ -41,8 +41,8 @@ describe("VizzionPay Pix charge", () => {
   it("with coupon PRIMEIRA15 the amount is the discounted total R$91,52", () => {
     const order = buildOrder([{ id: "croca-leite", qty: 1 }, { id: "croca-rubi", qty: 2 }], { coupon: "PRIMEIRA15", cep: "01310100" });
     const body = pixReceiveBody(order, input, "PS1", hook);
-    expect(body.amount).toBe(91.52);
-    expect(recompute(body)).toBe(91.52);
+    expect(body.amount).toBe(97.51);
+    expect(recompute(body)).toBe(97.51);
   });
 
   it("sends CPF as digits and the phone in Brazilian format", () => {
