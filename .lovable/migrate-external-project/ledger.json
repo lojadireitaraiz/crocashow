@@ -1,0 +1,3 @@
+[{"capability":"code","source":"github","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"recovery store (.data JSON file)","source":"node:fs","outcome":"migrate to Cloud","status":"pending","next_action":"file writes do not persist on hosting; move to Lovable Cloud"},
+{"capability":"payment secrets (LiberPay/VizzionPay), TikTok, X tokens, RECOVERY_*","source":".env.example","outcome":"preserve","status":"pending","next_action":"add in Secrets"}]

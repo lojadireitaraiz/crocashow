@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { X_PIXEL_SCRIPT } from "../lib/x-pixel";
+import { TIKTOK_PIXEL_SCRIPT } from "../lib/tiktok-pixel";
+import { GA_INLINE_SCRIPT, GA_SCRIPT_SRC } from "../lib/google-tag";
 
 function NotFoundComponent() {
   return (
@@ -75,27 +78,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1" },
+      { title: "Crocá — Morango crocante com chocolate" },
+      { name: "description", content: "Morango liofilizado crocante coberto de chocolate, em 7 sabores." },
+      { property: "og:title", content: "Crocá — Morango crocante com chocolate" },
+      { property: "og:description", content: "Morango liofilizado crocante coberto de chocolate, em 7 sabores." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/croca/symbol.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Lora:ital,wght@0,600;0,700;1,600;1,700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,9 +109,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
+        <script async src={GA_SCRIPT_SRC} />
+        <script dangerouslySetInnerHTML={{ __html: GA_INLINE_SCRIPT }} />
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: X_PIXEL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: TIKTOK_PIXEL_SCRIPT }} />
       </head>
       <body>
         {children}
