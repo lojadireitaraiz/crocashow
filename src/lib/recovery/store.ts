@@ -28,11 +28,11 @@ const MAX_EVENTS = 15000;
 const MAX_ORDERS = 4000;
 
 // Ephemeral in-memory HMAC fallback secret when RECOVERY_TOKEN_SECRET env var is not configured.
-const EPHEMERAL_TOKEN_SECRET = crypto.randomBytes(32).toString("hex");
+let EPHEMERAL_TOKEN_SECRET: string | null = null;
 
 function getSigningSecret(): string {
   const fromEnv = process.env["RECOVERY_TOKEN_SECRET"]?.trim();
-  return fromEnv && fromEnv.length >= 16 ? fromEnv : EPHEMERAL_TOKEN_SECRET;
+  return fromEnv && fromEnv.length >= 16 ? fromEnv : (EPHEMERAL_TOKEN_SECRET ??= crypto.randomBytes(32).toString("hex"));
 }
 
 function isPathConfined(target: string, baseDir: string): boolean {
