@@ -124,7 +124,7 @@ export const COMBO_KITS = [
     category: "500g",
     grams: 500,
     description: "Os dois favoritos para começar: chocolate ao leite cremoso + chocolate branco aveludado.",
-    image: null,
+    image: "/__l5e/assets-v1/c6bbb920-c40c-4e1d-a6bc-462bedfcff5a/combo-dupla-classica.webp",
     tags: ["2 × 250 g", "Clássicos"],
     items: [
       { id: "croca-leite", qty: 1 },
@@ -138,7 +138,7 @@ export const COMBO_KITS = [
     category: "500g",
     grams: 500,
     description: "Combinação surpreendente: cacau rubi rosado com o frescor do limão siciliano.",
-    image: null,
+    image: "/__l5e/assets-v1/9e035599-863f-4e89-b244-c2682388bdec/combo-dupla-contraste.webp",
     tags: ["2 × 250 g", "Diferentes"],
     items: [
       { id: "croca-rubi", qty: 1 },
@@ -152,7 +152,7 @@ export const COMBO_KITS = [
     category: "zero",
     grams: 500,
     description: "Um pacote Preto Zero e um Branco Zero — 100% origem vegetal e sem adição de açúcar.",
-    image: null,
+    image: "/__l5e/assets-v1/5c653b81-add3-43a7-b7e0-6dbe24708cde/combo-dupla-zero.webp",
     tags: ["2 × 250 g", "Zero açúcar", "Vegano"],
     items: [
       { id: "croca-zero-preto", qty: 1 },
@@ -181,7 +181,7 @@ export const COMBO_KITS = [
     category: "750g",
     grams: 750,
     description: "Três intensidades de chocolate: ao leite, branco aveludado e 70% cacau marcante.",
-    image: null,
+    image: "/__l5e/assets-v1/8f4d75ad-952d-4ed3-b9eb-2b667a0664e3/combo-chocolatras.webp",
     tags: ["3 × 250 g", "Frete grátis"],
     items: [
       { id: "croca-leite", qty: 1 },
@@ -196,7 +196,7 @@ export const COMBO_KITS = [
     category: "zero",
     grams: 750,
     description: "100% origem vegetal com frete grátis: dois pacotes Preto Zero e um Branco Zero.",
-    image: null,
+    image: "/__l5e/assets-v1/ef50d5d4-53ce-4883-bbf0-014a29530aaa/combo-zero-vegano.webp",
     tags: ["3 × 250 g", "Zero açúcar", "Vegano", "Frete grátis"],
     items: [
       { id: "croca-zero-preto", qty: 2 },
@@ -210,7 +210,7 @@ export const COMBO_KITS = [
     category: "1250g",
     grams: 1250,
     description: "Os 5 sabores tradicionais reunidos: Ao Leite, Branco, Rubi, Limão Siciliano e 70% Cacau.",
-    image: null,
+    image: "/__l5e/assets-v1/8936593c-6430-49ea-84b0-e65b49ffa38f/combo-degustacao-1250g.webp",
     tags: ["5 × 250 g", "1,25 kg", "Frete grátis"],
     items: [
       { id: "croca-leite", qty: 1 },
@@ -227,7 +227,7 @@ export const COMBO_KITS = [
     category: "zero",
     grams: 1250,
     description: "Para quem prefere menos doce: 2× Preto Zero, 2× Branco Zero e 1× 70% Cacau.",
-    image: null,
+    image: "/__l5e/assets-v1/c54baf5e-4282-4e20-a302-90b164879df4/combo-zero-intenso-1250g.webp",
     tags: ["5 × 250 g", "Zero açúcar", "Frete grátis"],
     items: [
       { id: "croca-zero-preto", qty: 2 },
