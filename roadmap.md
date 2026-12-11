@@ -1,6 +1,8 @@
 # Roadmap
 
-- [ ] Protect TikTok Ads token and send InitiateCheckout on checkout entry and Purchase when Pix is generated
+- [x] Limpar metadados técnicos de imagens, SVGs e vídeos sem alterar o visual
+- [x] Remover rastreadores de publicidade e arquivos não utilizados; manter Google Analytics
+- [x] Verificar páginas, testes e ausência de metadados após a limpeza
 
 - [x] Use PatchSleep without a space for all three cart kits and VizzionPay product names
 
@@ -19,5 +21,5 @@
 - [x] Project is on GitHub, public: https://github.com/projetoslovable2027-web/sleep-patch-manager (262 files, contents verified identical to the project)
 - [x] Own checkout page /checkout (Identificação → Entrega → Pagamento Pix + resumo) in the store's design, replacing the Vega-link idea
 - [x] All work committed locally (HEAD 686e667); Vercel build verified: `NITRO_PRESET=vercel` emits `.vercel/output`
-- [ ] Vercel deploy: connect Git sync (Project settings → Git), then point Vercel at the new repo with `NITRO_PRESET=vercel` + VizzionPay/X keys as env vars
+- [ ] Vercel deploy: connect Git sync (Project settings → Git), then point Vercel at the new repo with `NITRO_PRESET=vercel` + VizzionPay keys as env vars
 - [ ] Card on VizzionPay — account has no card acquirer enabled ("Nenhuma adquirente disponível"); waiting on the user/VizzionPay to enable card

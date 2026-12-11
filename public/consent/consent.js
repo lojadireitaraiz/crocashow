@@ -1,8 +1,6 @@
-// Cookie consent module (the standard Lovable consent module, compiled to plain JS so the store's
-// raw HTML pages and the React pages share one copy). Edit only by re-compiling the original module.
+// Cookie consent shared by the static storefront and the React pages.
 const PURPOSES = {
-  analytics: ["analytics_storage"],
-  advertising: ["ad_storage", "ad_user_data", "ad_personalization"]
+  analytics: ["analytics_storage"]
 };
 const LEGACY_KEY = "cookie_consent";
 const MAX_AGE_DAYS = { denied: 183, granted: 365 };
@@ -77,8 +75,6 @@ export function applySignals(purpose, choice) {
     return;
   if (globalPrivacyControl())
     choice = "denied";
-  if (purpose === "advertising" && choice === "denied")
-    gtag("set", "user_data", null);
   gtag("consent", "update", Object.fromEntries(PURPOSES[purpose].map((signal) => [signal, choice])));
 }
 function restoreChoices(purposes) {

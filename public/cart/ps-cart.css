@@ -1,4 +1,4 @@
-/* Crocá cart drawer — cocoa and strawberry palette (variable names kept from the original drawer). */
+/* Crocá cart drawer — cocoa and strawberry palette. */
 .psc {
   --psc-blue: #D81F3A;
   --psc-blue-strong: #B3172F;
@@ -145,10 +145,10 @@ html.psc-lock, html.psc-lock body { overflow: hidden; }
 .psc-pix-steps { text-align: left; font-size: 13px; color: #444; padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .psc-pix .psc-field { width: 100%; text-align: left; }
 
-/* Oculta o selo "Edit with Lovable" também nas páginas da loja (HTML estático) */
+/* Oculta o selo do editor também nas páginas estáticas da loja. */
 #lovable-badge, [id^="lovable-badge"], [id*="lovable-badge"], [class*="lovable-badge"], aside[id*="lovable" i], a[href*="utm_source=lovable-badge"], a[href*="lovable.dev"][href*="utm_campaign=lovable-badge"] { display:none !important; visibility:hidden !important; opacity:0 !important; pointer-events:none !important }
 
-/* Layout inspirado no carrinho de referência (cores da Crocá) */
+/* Resumo, frete e ações do carrinho */
 .psc-header { border-bottom: 0; padding: 16px 18px 6px; }
 .psc-title { font-size: 24px; font-weight: 800; color: var(--psc-blue); }
 .psc-ship { margin-bottom: 16px; }

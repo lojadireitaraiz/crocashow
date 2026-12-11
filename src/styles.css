@@ -11,7 +11,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Gilroy: typeface of the previous store, kept in /public/fonts; Crocá uses DM Sans (loaded in __root.tsx). */
+/* Gilroy is used by the checkout; the storefront uses DM Sans and Lora. */
 @font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
@@ -224,16 +224,15 @@
   .co-marquee { animation: none; }
 }
 
-/* GoIDE: oculta la insignia "Edit with Lovable" (v2) */
+/* Hide the editor badge on the storefront. */
 #lovable-badge, [id^="lovable-badge"], [id*="lovable-badge"], [class*="lovable-badge"], aside[id*="lovable" i], a[href*="utm_source=lovable-badge"], a[href*="lovable.dev"][href*="utm_campaign=lovable-badge"] { display:none !important; visibility:hidden !important; opacity:0 !important; pointer-events:none !important }
-/* /GoIDE */
 
-/* GoIDE: sin zoom en celular al escribir (v2) */
+
+/* Prevent automatic input zoom on touch devices. */
 @media (hover: none) and (pointer: coarse) {
   input, select, textarea { font-size: max(16px, 1em) !important; }
 }
-/* sin deslizar de lado: nada mas ancho que la pantalla (clip no rompe position: sticky) */
+/* Keep the page within the viewport without breaking sticky positioning. */
 html, body { max-width: 100%; }
 @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 @supports not (overflow-x: clip) { body { overflow-x: hidden; } }
-/* /GoIDE zoom */

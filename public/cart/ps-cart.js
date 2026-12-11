@@ -1,4 +1,4 @@
-// Crocá cart drawer (built for the original store): replaces the original store's cart (which depended on a checkout that no longer exists).
+// Crocá cart drawer and checkout entry point.
 import { KITS, PRODUCT_NAME, findKit, addItem, setQty, summarize, formatBRL, normalizeCoupon, isValidCep, COUPONS, FREE_SHIPPING_MIN } from "./cart-core.js";
 
 const STORAGE_KEY = "ps-cart-v1";
@@ -22,32 +22,6 @@ const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pct = (k) => Math.round((1 - k.price / k.oldPrice) * 100);
-
-function ttqEventId(prefix) {
-  try { return `${prefix}-${crypto.randomUUID()}`; } catch { return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; }
-}
-
-function trackTikTokStore(event, entries) {
-  const ttq = window.ttq;
-  if (!ttq || typeof ttq.track !== "function") return;
-  const contents = [];
-  let value = 0;
-  for (const entry of entries || []) {
-    const kit = findKit(entry.id);
-    const qty = Math.max(1, Number(entry.qty) || 1);
-    if (!kit) continue;
-    contents.push({
-      content_id: kit.id,
-      content_type: "product",
-      content_name: `${PRODUCT_NAME} (${kit.title} · ${kit.dose})`,
-      quantity: qty,
-      price: kit.price,
-    });
-    value += kit.price * qty;
-  }
-  if (!contents.length) return;
-  ttq.track(event, { contents, value: Math.round(value * 100) / 100, currency: "BRL" }, { event_id: ttqEventId(event.toLowerCase()) });
-}
 
 const ICON = {
   close: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
@@ -270,10 +244,10 @@ function onDrawerClick(e) {
   const item = state.items.find((i) => i.id === id);
   switch (btn.dataset.psc) {
     case "close": close(); break;
-    case "inc": state.items = setQty(state.items, id, (item?.qty || 0) + 1); commit(); trackTikTokStore("AddToCart", [{ id, qty: 1 }]); break;
+    case "inc": state.items = setQty(state.items, id, (item?.qty || 0) + 1); commit(); break;
     case "dec": state.items = setQty(state.items, id, (item?.qty || 1) - 1); commit(); break;
     case "remove": state.items = setQty(state.items, id, 0); commit(); break;
-    case "upsell": { const uid = upsellId(); state.items = addItem(state.items, uid); commit(); trackTikTokStore("AddToCart", [{ id: uid, qty: 1 }]); break; }
+    case "upsell": { const uid = upsellId(); state.items = addItem(state.items, uid); commit(); break; }
     case "frete": ui.freteOpen = !ui.freteOpen; ui.cepError = ""; render(); root.querySelector('[name="cep"]')?.focus(); break;
     case "cupom": ui.cupomOpen = !ui.cupomOpen; ui.couponError = ""; render(); root.querySelector('[name="coupon"]')?.focus(); break;
     case "rm-coupon": state.coupon = ""; commit(); break;
@@ -331,21 +305,11 @@ function init() {
   build();
   render();
   updateBadges();
-  // The original store scripts reset the badge after they load; set it again.
+  // Refresh the badge after the other page scripts finish loading.
   setTimeout(updateBadges, 1500);
   setTimeout(updateBadges, 4000);
 
-  // TikTok Pixel ViewContent on sales page load and whenever a flavor is selected
-  const flavorPicker = document.querySelector("[data-flavor-picker]");
-  if (flavorPicker) {
-    trackTikTokStore("ViewContent", [{ id: selectedKitId(null), qty: 1 }]);
-    flavorPicker.addEventListener("click", (e) => {
-      const opt = e.target instanceof Element ? e.target.closest("[data-kit]") : null;
-      if (opt?.dataset?.kit) trackTikTokStore("ViewContent", [{ id: opt.dataset.kit, qty: 1 }]);
-    });
-  }
-
-  // Capture phase on window so the original store's add-to-cart handlers never run.
+  // Capture phase keeps add-to-cart handling in this drawer.
   window.addEventListener("click", (e) => {
     const t = e.target instanceof Element ? e.target : null;
     if (!t || root.contains(t)) return;
@@ -357,7 +321,6 @@ function init() {
       const qty = selectedQty(buy);
       state.items = addItem(state.items, kid, qty);
       commit();
-      if (!buy.dataset?.cmBundle) trackTikTokStore("AddToCart", [{ id: kid, qty }]);
       open();
       return;
     }
@@ -385,7 +348,6 @@ function init() {
       state = load();
       state.items = addItem(state.items, kit.id, safeQty);
       commit();
-      trackTikTokStore("AddToCart", [{ id: kit.id, qty: safeQty }]);
       if (shouldOpen) open();
       return true;
     },

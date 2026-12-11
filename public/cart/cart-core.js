@@ -5,7 +5,7 @@ export const MAX_INSTALLMENTS = 5;
 export const COUPONS = { PRIMEIRA15: 0.15 };
 export const PRODUCT_NAME = "Crocá";
 
-// Crocá: morango liofilizado drageado, pacote de 250 g. Preços do anúncio original (TikTok Shop, 28/11/2026).
+// Crocá: morango liofilizado drageado, pacote de 250 g.
 const IMG = "/croca/embalagens/";
 export const KITS = [
   { id: "croca-leite", option: "Ao Leite", title: "Ao Leite", packs: 1, dose: "250 g", price: 38.24, oldPrice: 57.08, image: IMG + "leite.webp" },

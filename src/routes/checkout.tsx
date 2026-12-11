@@ -7,7 +7,6 @@ import { CheckoutFooter, CheckoutHeader, Field, PixIcon, StepCard, type StepStat
 import { PaidScreen, ThreeDSScreen, type ThreeDS } from "@/components/checkout/CardScreens";
 import { PixScreen } from "@/components/checkout/PixScreen";
 import { threeDsParams } from "@/lib/vizzionpay";
-import { identifyTikTokBrowser, tikTokClickId, trackCardPaid, trackPixGenerated, trackTikTokBrowser } from "@/lib/tiktok-tracking";
 import { Button } from "@/components/ui/button";
 import { BUMP, DISPATCH_ORIGIN, MAX_INSTALLMENTS, SHIPPING_METHODS, findShippingMethod, formatBRL, getRecoveryVisitorId, isValidCep, loadCart, markPurchaseCompletedLocally, readTracking, saveCart, setQty, summarize, thumb, type CartState, type PaymentMethod, type ShippingMethodId } from "@/lib/cart";
 import { CARD_MASKS, MASKS, cardBrand, cardForGateway, emptyCard, emptyForm, validateAddress, validateCard, validateIdentity, type CardErrors, type CardForm, type CheckoutForm, type FieldErrors } from "@/lib/checkout-form";
@@ -179,56 +178,6 @@ function CheckoutPage() {
     }).catch(() => {});
   }, [cart, shippingMethod]);
 
-  // TikTok Pixel + Events API: InitiateCheckout once per checkout page load (deduplicated via shared event_id).
-  const tikTokFired = useRef(false);
-  const addPaymentInfoFired = useRef(false);
-  useEffect(() => {
-    if (!cart || tikTokFired.current || !cart.items.some((i) => i.id !== BUMP.id)) return;
-    tikTokFired.current = true;
-    const eventId = crypto.randomUUID();
-    const s = summarize(cart.items, { coupon: cart.coupon, cep: cart.cep, method: "pix", shippingMethod });
-    const properties = {
-      currency: "BRL" as const,
-      value: s.total,
-      contents: s.lines.map((l) => ({
-        content_id: l.id,
-        content_type: "product" as const,
-        content_name: `Crocá (${l.kit.title} · ${l.kit.dose})`,
-        price: l.kit.price,
-        quantity: l.qty,
-      })),
-    };
-    trackTikTokBrowser("InitiateCheckout", eventId, properties);
-    void fetch("/api/public/tiktok-checkout", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        event: "InitiateCheckout",
-        eventId,
-        method: "pix",
-        shippingMethod,
-        items: cart.items,
-        coupon: cart.coupon,
-        cep: cart.cep,
-        ttclid: tikTokClickId(),
-      }),
-    }).catch(() => { /* tracking must never interrupt checkout */ });
-  }, [cart, shippingMethod]);
-
-  const xFired = useRef(false);
-  useEffect(() => {
-    if (!cart || xFired.current) return;
-    const twq = (window as unknown as { twq?: (...a: unknown[]) => void }).twq;
-    if (typeof twq !== "function") return;
-    xFired.current = true;
-    const s = summarize(cart.items, { coupon: cart.coupon, cep: cart.cep });
-    twq("event", "tw-rj2co-rjegc", {
-      value: s.total > 0 ? s.total : null,
-      currency: "BRL",
-      contents: s.lines.map((l) => ({ content_id: l.id, num_items: l.qty })),
-    });
-  }, [cart]);
-
   useEffect(() => {
     try {
       sessionStorage.setItem(FORM_KEY, JSON.stringify(form));
@@ -250,22 +199,6 @@ function CheckoutPage() {
 
   const finishCard = useCallback(
     (code: string, amount: number, transaction: string | null) => {
-      const cardLines = summarize(cart?.items ?? [], { coupon: null, cep: form.zipcode, method: "card", shippingMethod }).lines;
-      void identifyTikTokBrowser({ email: form.email, phone: form.phone, externalId: form.document });
-      trackCardPaid(
-        { transaction, code, amount },
-        {
-          currency: "BRL",
-          value: amount,
-          contents: cardLines.map((l) => ({
-            content_id: l.id,
-            content_type: "product" as const,
-            content_name: `Crocá (${l.kit.title} · ${l.kit.dose})`,
-            price: l.kit.oldPrice,
-            quantity: l.qty,
-          })),
-        },
-      );
       markPurchaseCompletedLocally(code);
       setThreeDS(null);
       setCard(emptyCard);
@@ -274,7 +207,7 @@ function CheckoutPage() {
       setDone({ code, amount, email: form.email.trim(), transaction });
       window.scrollTo({ top: 0 });
     },
-    [cart?.items, form.document, form.email, form.phone, form.zipcode, shippingMethod],
+    [form.email],
   );
   const onThreeDSResult = useCallback(
     (status: "PAID" | "FAILED") => {
@@ -398,49 +331,12 @@ function CheckoutPage() {
     setStep(n);
   };
 
-  const fireAddPaymentInfo = (activeMethod: PaymentMethod = method) => {
-    if (!cart || addPaymentInfoFired.current) return;
-    addPaymentInfoFired.current = true;
-    const eventId = crypto.randomUUID();
-    const s = activeMethod === "card" ? cardSummary : pixSummary;
-    const properties = {
-      currency: "BRL" as const,
-      value: s.total,
-      contents: s.lines.map((l) => ({
-        content_id: l.id,
-        content_type: "product" as const,
-        content_name: `Crocá (${l.kit.title} · ${l.kit.dose})`,
-        price: activeMethod === "card" ? l.kit.oldPrice : l.kit.price,
-        quantity: l.qty,
-      })),
-    };
-    void identifyTikTokBrowser({ email: form.email, phone: form.phone, externalId: form.document });
-    trackTikTokBrowser("AddPaymentInfo", eventId, properties);
-    void fetch("/api/public/tiktok-checkout", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        event: "AddPaymentInfo",
-        eventId,
-        method: activeMethod,
-        shippingMethod,
-        items: cart.items,
-        coupon: activeMethod === "card" ? null : cart.coupon,
-        cep: activeCep,
-        ttclid: tikTokClickId(),
-        customer: { email: form.email.trim(), phone: form.phone, document: form.document },
-      }),
-    }).catch(() => { /* tracking must never interrupt checkout */ });
-  };
-
   const submitIdentity = (e: FormEvent) => {
     e.preventDefault();
     const errs = validateIdentity(form);
     setErrors(errs);
     if (Object.keys(errs).length) return focusFirst(errs);
-    void identifyTikTokBrowser({ email: form.email, phone: form.phone, externalId: form.document });
     setCompleted((c) => (c < 1 ? 1 : c));
-    if (completed >= 2) fireAddPaymentInfo(method);
     go(completed >= 2 ? 3 : 2);
   };
 
@@ -450,7 +346,6 @@ function CheckoutPage() {
     setErrors(errs);
     if (Object.keys(errs).length) return focusFirst(errs);
     setCompleted(2);
-    fireAddPaymentInfo(method);
     go(3);
   };
 
@@ -502,7 +397,7 @@ function CheckoutPage() {
             city: form.city.trim(),
             state: form.state.trim(),
           },
-          tracking: { ...readTracking(), ttclid: tikTokClickId() },
+          tracking: readTracking(),
           ...(method === "card"
             ? {
                 card: cardForGateway(card),
@@ -539,18 +434,9 @@ function CheckoutPage() {
         throw new Error("Não foi possível processar o cartão agora. Tente novamente.");
       }
       if (!res.ok || !data.pix) throw new Error(data.error || "Não foi possível concluir o pagamento agora. Tente novamente.");
-      const pixContents = pixSummary.lines.map((l) => ({
-        content_id: l.id,
-        content_type: "product" as const,
-        content_name: `Crocá (${l.kit.title} · ${l.kit.dose})`,
-        price: l.kit.price,
-        quantity: l.qty,
-      }));
-      void identifyTikTokBrowser({ email: form.email, phone: form.phone, externalId: form.document });
-      trackPixGenerated(data, { currency: "BRL", value: data.amount, contents: pixContents });
       markPurchaseCompletedLocally(data.code);
       setValidatedRecovery(null);
-      setCart({ items: [], coupon: null, cep: "", pix: { ...data, email: form.email.trim(), contents: pixContents, createdAt: Date.now() }, recovery: null });
+      setCart({ items: [], coupon: null, cep: "", pix: { ...data, email: form.email.trim(), createdAt: Date.now() }, recovery: null });
       window.scrollTo({ top: 0 });
     } catch (err) {
       setPayError(err instanceof Error ? err.message : "Não foi possível concluir o pagamento agora. Tente novamente.");

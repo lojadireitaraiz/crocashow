@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { formatBRL, type PixResult } from "@/lib/cart";
-import { identifyTikTokBrowser, trackTikTokBrowser } from "@/lib/tiktok-tracking";
 import { PaidScreen } from "./CardScreens";
 import { PixIcon } from "./parts";
 
@@ -12,46 +11,6 @@ export function PixScreen({ pix, onDone }: { pix: PixResult; onDone: () => void 
   const [status, setStatus] = useState(pix.status || "PENDING");
   const paid = status === "PAID";
   const cancelled = status === "CANCELLED";
-
-  // Browser mirror of the server Purchase event, once per Pix. Same conversion_id, so X counts it once.
-  useEffect(() => {
-    const id = pix.transaction;
-    const twq = (window as unknown as { twq?: (...a: unknown[]) => void }).twq;
-    if (!id || typeof twq !== "function") return;
-    try {
-      if (sessionStorage.getItem(`ps_x_purchase_${id}`)) return;
-      sessionStorage.setItem(`ps_x_purchase_${id}`, "1");
-    } catch {
-      /* still fire once per mount */
-    }
-    twq("event", "tw-rj2co-rj8vi", {
-      value: pix.amount,
-      currency: "BRL",
-      conversion_id: id,
-      email_address: pix.email || null,
-    });
-  }, [pix.transaction, pix.amount, pix.email]);
-
-  // Deduplicated TikTok Purchase fallback when Pix status confirms as PAID (same event_id pix-${tx}).
-  useEffect(() => {
-    const id = pix.transaction;
-    if (!paid || !id) return;
-    try {
-      if (sessionStorage.getItem(`ps_tt_purchase_paid_${id}`)) return;
-      sessionStorage.setItem(`ps_tt_purchase_paid_${id}`, "1");
-    } catch {
-      /* continue */
-    }
-    void identifyTikTokBrowser({ email: pix.email });
-    trackTikTokBrowser("Purchase", `pix-${id}`, {
-      currency: "BRL",
-      value: pix.amount,
-      contents:
-        pix.contents && pix.contents.length
-          ? pix.contents
-          : [{ content_id: "croca-leite", content_type: "product", content_name: "Crocá (250 g)", price: pix.amount, quantity: 1 }],
-    });
-  }, [paid, pix.transaction, pix.amount, pix.email, pix.contents]);
 
   // Check every few seconds whether the Pix was paid.
   useEffect(() => {

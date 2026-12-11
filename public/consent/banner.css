@@ -1,5 +1,5 @@
-/* Cookie banner in the store's blue design (Gilroy, #026CC0). */
-.js-notification-cookie-banner { display: none !important; } /* the original store's "Ao navegar você aceita" notice is replaced by this banner */
+/* Cookie consent panel. */
+.js-notification-cookie-banner { display: none !important; }
 .psck {
   position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 2147482000;
   max-width: 520px; max-height: calc(100vh - 32px); overflow: auto;

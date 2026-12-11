@@ -1,5 +1,5 @@
 // Server-only payment gateway configuration.
-// Reads credentials strictly from process.env (AI Studio Secrets) — never hardcode keys here,
+// Reads credentials strictly from process.env (Project Settings → Secrets) — never hardcode keys here,
 // never import this module in client/browser bundles, and never log credentials.
 
 export type PaymentProvider = "liberpay" | "vizzionpay";

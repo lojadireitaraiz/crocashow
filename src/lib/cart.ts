@@ -52,7 +52,6 @@ export type PixResult = {
   qrSvg?: string;
   expiresAt?: string | null;
   email?: string;
-  contents?: { content_id: string; content_type: "product"; content_name: string; price: number; quantity: number }[];
   createdAt: number;
 };
 export type RecoveryOfferState = {

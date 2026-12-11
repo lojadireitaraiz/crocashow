@@ -32,7 +32,6 @@ import { Route as DownloadAnimacaoRouteImport } from './routes/download/animacao
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 import { Route as ApiPublicPaymentRouteImport } from './routes/api/public/payment'
 import { Route as ApiPublicPaymentStatusRouteImport } from './routes/api/public/payment-status'
-import { Route as ApiPublicTiktokCheckoutRouteImport } from './routes/api/public/tiktok-checkout'
 import { Route as ApiPublicVizzionpayWebhookRouteImport } from './routes/api/public/vizzionpay-webhook'
 import { Route as ApiAdminRecoveryAuthRouteImport } from './routes/api/admin/recovery/auth'
 import { Route as ApiAdminRecoveryDashboardRouteImport } from './routes/api/admin/recovery/dashboard'
@@ -156,11 +155,6 @@ const ApiPublicPaymentStatusRoute = ApiPublicPaymentStatusRouteImport.update({
   path: '/api/public/payment-status',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicTiktokCheckoutRoute = ApiPublicTiktokCheckoutRouteImport.update({
-  id: '/api/public/tiktok-checkout',
-  path: '/api/public/tiktok-checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicVizzionpayWebhookRoute =
   ApiPublicVizzionpayWebhookRouteImport.update({
     id: '/api/public/vizzionpay-webhook',
@@ -224,7 +218,6 @@ export interface FileRoutesByFullPath {
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/payment': typeof ApiPublicPaymentRoute
   '/api/public/payment-status': typeof ApiPublicPaymentStatusRoute
-  '/api/public/tiktok-checkout': typeof ApiPublicTiktokCheckoutRoute
   '/api/public/vizzionpay-webhook': typeof ApiPublicVizzionpayWebhookRoute
   '/api/admin/recovery/auth': typeof ApiAdminRecoveryAuthRoute
   '/api/admin/recovery/dashboard': typeof ApiAdminRecoveryDashboardRoute
@@ -257,7 +250,6 @@ export interface FileRoutesByTo {
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/payment': typeof ApiPublicPaymentRoute
   '/api/public/payment-status': typeof ApiPublicPaymentStatusRoute
-  '/api/public/tiktok-checkout': typeof ApiPublicTiktokCheckoutRoute
   '/api/public/vizzionpay-webhook': typeof ApiPublicVizzionpayWebhookRoute
   '/api/admin/recovery/auth': typeof ApiAdminRecoveryAuthRoute
   '/api/admin/recovery/dashboard': typeof ApiAdminRecoveryDashboardRoute
@@ -291,7 +283,6 @@ export interface FileRoutesById {
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/payment': typeof ApiPublicPaymentRoute
   '/api/public/payment-status': typeof ApiPublicPaymentStatusRoute
-  '/api/public/tiktok-checkout': typeof ApiPublicTiktokCheckoutRoute
   '/api/public/vizzionpay-webhook': typeof ApiPublicVizzionpayWebhookRoute
   '/api/admin/recovery/auth': typeof ApiAdminRecoveryAuthRoute
   '/api/admin/recovery/dashboard': typeof ApiAdminRecoveryDashboardRoute
@@ -326,7 +317,6 @@ export interface FileRouteTypes {
     | '/produto/$slug'
     | '/api/public/payment'
     | '/api/public/payment-status'
-    | '/api/public/tiktok-checkout'
     | '/api/public/vizzionpay-webhook'
     | '/api/admin/recovery/auth'
     | '/api/admin/recovery/dashboard'
@@ -359,7 +349,6 @@ export interface FileRouteTypes {
     | '/produto/$slug'
     | '/api/public/payment'
     | '/api/public/payment-status'
-    | '/api/public/tiktok-checkout'
     | '/api/public/vizzionpay-webhook'
     | '/api/admin/recovery/auth'
     | '/api/admin/recovery/dashboard'
@@ -392,7 +381,6 @@ export interface FileRouteTypes {
     | '/produto/$slug'
     | '/api/public/payment'
     | '/api/public/payment-status'
-    | '/api/public/tiktok-checkout'
     | '/api/public/vizzionpay-webhook'
     | '/api/admin/recovery/auth'
     | '/api/admin/recovery/dashboard'
@@ -426,7 +414,6 @@ export interface RootRouteChildren {
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   ApiPublicPaymentRoute: typeof ApiPublicPaymentRoute
   ApiPublicPaymentStatusRoute: typeof ApiPublicPaymentStatusRoute
-  ApiPublicTiktokCheckoutRoute: typeof ApiPublicTiktokCheckoutRoute
   ApiPublicVizzionpayWebhookRoute: typeof ApiPublicVizzionpayWebhookRoute
   ApiAdminRecoveryAuthRoute: typeof ApiAdminRecoveryAuthRoute
   ApiAdminRecoveryDashboardRoute: typeof ApiAdminRecoveryDashboardRoute
@@ -599,13 +586,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/tiktok-checkout': {
-      id: '/api/public/tiktok-checkout'
-      path: '/api/public/tiktok-checkout'
-      fullPath: '/api/public/tiktok-checkout'
-      preLoaderRoute: typeof ApiPublicTiktokCheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/vizzionpay-webhook': {
       id: '/api/public/vizzionpay-webhook'
       path: '/api/public/vizzionpay-webhook'
@@ -682,7 +662,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProdutoSlugRoute: ProdutoSlugRoute,
   ApiPublicPaymentRoute: ApiPublicPaymentRoute,
   ApiPublicPaymentStatusRoute: ApiPublicPaymentStatusRoute,
-  ApiPublicTiktokCheckoutRoute: ApiPublicTiktokCheckoutRoute,
   ApiPublicVizzionpayWebhookRoute: ApiPublicVizzionpayWebhookRoute,
   ApiAdminRecoveryAuthRoute: ApiAdminRecoveryAuthRoute,
   ApiAdminRecoveryDashboardRoute: ApiAdminRecoveryDashboardRoute,

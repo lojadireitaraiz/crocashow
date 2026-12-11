@@ -179,7 +179,7 @@
   });
   $$("a", mobileNav || document.createElement("div")).forEach((a) => a.addEventListener("click", () => mobileNav.classList.remove("is-open")));
 
-  // Always-visible sticky buy bar on mobile so cold TikTok visitors have a 1-tap thumb CTA immediately.
+  // Always-visible sticky buy bar keeps the purchase action within easy reach on mobile.
   const buybar = $("[data-buybar]");
   if (buybar) {
     document.body.classList.add("has-buybar");

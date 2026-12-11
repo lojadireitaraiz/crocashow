@@ -1,27 +1,32 @@
-# Welcome to your Lovable project
+# Crocá
 
-This project was built with [Lovable](https://lovable.dev).
+Loja online da Crocá, com catálogo de produtos, montagem de kits, carrinho e checkout com Pix ou cartão.
 
-## Build with Lovable
+## Desenvolvimento
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Instale o Bun, baixe as dependências e inicie o ambiente local:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+## Testes
+
+```sh
+bunx vitest run
+```
+
+## Estrutura
+
+- `src/routes`: páginas da loja, checkout e endpoints do servidor.
+- `src/components`: componentes de interface.
+- `src/lib`: catálogo, regras do carrinho e integrações.
+- `src/site`: páginas institucionais e página inicial.
+- `public/croca`: estilos, imagens e módulos da experiência de compra.
+- `public/cart`: regras e interface do carrinho.
+
+## Tecnologias
 
 - TanStack Start
 - TypeScript

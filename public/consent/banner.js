@@ -2,11 +2,11 @@
 // Shown only where consent is required (see consent.js). Any element with [data-cookie-settings] opens the panel.
 import { needsAnswer, saveChoices, readChoice, onConsentChange } from "/consent/consent.js";
 
-const PURPOSES = ["analytics", "advertising"];
+const PURPOSES = ["analytics"];
 const gpc = () => navigator.globalPrivacyControl === true;
 
 const TEXT =
-  "Contamos as visitas sem cookies. Se você aceitar, também medimos cliques e usamos cookies de publicidade para saber quais anúncios trazem compras.";
+  "Usamos cookies para medir visitas e melhorar a loja. Você pode aceitar ou rejeitar essa análise.";
 
 let root = null;
 
@@ -29,11 +29,11 @@ function mount(html) {
 }
 
 function acceptAll() {
-  saveChoices({ analytics: "granted", advertising: "granted" });
+  saveChoices({ analytics: "granted" });
   close();
 }
 function rejectAll() {
-  saveChoices({ analytics: "denied", advertising: "denied" });
+  saveChoices({ analytics: "denied" });
   close();
 }
 
@@ -67,8 +67,7 @@ function showSettings() {
       <span class="psck-row-text"><strong>Necessários</strong><span>Carrinho e checkout funcionarem. Sempre ativos.</span></span>
       <span class="psck-always">Sempre ativos</span>
     </div>
-    ${row("analytics", "Análise", "Análise, fornecida pela Lovable", "Mede cliques para melhorar a loja.")}
-    ${row("advertising", "Publicidade", "Publicidade, fornecida pelo X (Twitter)", "Cookies que mostram quais anúncios trazem visitas e compras.")}
+    ${row("analytics", "Análise", "Google Analytics", "Mede visitas para melhorar a loja.")}
     <p class="psck-text"><a href="/politica-de-privacidade">Política de Privacidade</a></p>
     <div class="psck-actions">
       <button type="button" class="psck-btn" data-act="save">Salvar escolhas</button>

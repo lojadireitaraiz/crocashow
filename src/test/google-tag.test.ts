@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { injectGoogleTag, GA_ID } from "@/lib/google-tag";
+import { injectGoogleTag, GA_ID, GA_SCRIPT_SRC } from "@/lib/google-tag";
 import { servePage } from "@/lib/static-page";
 
 describe("Google Analytics tag", () => {
@@ -22,5 +22,11 @@ describe("Google Analytics tag", () => {
     expect(html.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-J3S2CR67JN"><\/script>/g)).toHaveLength(1);
     expect(html).not.toMatch(/GTM-[A-Z0-9]+/);
     expect(html).not.toContain("gtm.js");
+  });
+
+  it("store pages do not load TikTok or X trackers", async () => {
+    const html = await (await servePage("index")).text();
+    expect(html).not.toMatch(/analytics\.tiktok\.com|ttq\.|twq\(|static\.ads-twitter\.com|ibyteimg\.com/i);
+    expect(html).toContain(GA_SCRIPT_SRC);
   });
 });

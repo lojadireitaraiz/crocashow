@@ -1,9 +1,7 @@
 import { injectGoogleTag } from "@/lib/google-tag";
-import { injectXPixel } from "@/lib/x-pixel";
-import { injectTikTokPixel } from "@/lib/tiktok-pixel";
 import { injectCommercialModules } from "@/lib/commercial-modules";
 
-// Serves the store's original HTML pages (copied verbatim from the source site) as raw responses.
+// Serves the storefront HTML pages as raw responses.
 const pages = {
   index: () => import("@/site/index.html?raw"),
   garantia: () => import("@/site/garantia.html?raw"),
@@ -17,7 +15,7 @@ const pages = {
 
 export type PageName = keyof typeof pages;
 
-// Our own cart drawer replaces the original store cart on every page.
+// The shared cart drawer is loaded on every storefront page.
 const CART_TAGS =
   '<link rel="stylesheet" href="/cart/ps-cart.css"><script type="module" src="/cart/ps-cart.js"></script>';
 
@@ -28,12 +26,10 @@ export function injectCart(html: string): string {
 
 export async function servePage(name: PageName): Promise<Response> {
   const mod = await pages[name]();
-  return new Response(
-    injectTikTokPixel(injectXPixel(injectGoogleTag(injectCommercialModules(injectCart(mod.default.replace(/<meta property="og:image"[^>]*>/g, '<meta name="twitter:card" content="summary_large_image">')))))),
-    {
-      headers: { "content-type": "text/html; charset=utf-8" },
-    },
-  );
+  const html = mod.default.replace(/<meta property="og:image"[^>]*>/g, '<meta name="twitter:card" content="summary_large_image">');
+  return new Response(injectGoogleTag(injectCommercialModules(injectCart(html))), {
+    headers: { "content-type": "text/html; charset=utf-8" },
+  });
 }
 
 export function pageRoute(name: PageName) {

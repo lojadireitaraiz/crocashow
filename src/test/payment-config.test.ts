@@ -110,7 +110,7 @@ describe("liberpay adapter", () => {
         city: "São Paulo",
         state: "sp",
       },
-      tracking: { utm_source: "tiktok", ignored_key: "nope" },
+      tracking: { utm_source: "newsletter", ignored_key: "nope" },
     };
 
     const body = liberPayPixBody(order, input, "PS12345", "https://loja.example.com/api/public/vizzionpay-webhook");
@@ -119,7 +119,7 @@ describe("liberpay adapter", () => {
     expect(body.paymentMethod).toBe("pix");
     expect(body.customer.document).toEqual({ number: "12345678901", type: "cpf" });
     expect(body.shipping.address.state).toBe("SP");
-    expect(body.metadata).toEqual({ provider: "Croca", orderId: "PS12345", utm_source: "tiktok" });
+    expect(body.metadata).toEqual({ provider: "Croca", orderId: "PS12345", utm_source: "newsletter" });
   });
 
   it("parses common LiberPay Pix response shapes", () => {

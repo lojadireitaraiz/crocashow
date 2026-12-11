@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import qrcode from "qrcode-generator";
 import { z } from "zod";
-import { sendXPurchase } from "@/lib/x-conversions";
-import { buildTikTokPayload, sendTikTokEvent, tikTokRequestUser } from "@/lib/tiktok-events";
 import { VIZZIONPAY_API, cardOutcome, cardReceiveBody, pixReceiveBody, screenStatus, vizzionHeaders } from "@/lib/vizzionpay";
 import { recordAttributedOrder, redeemRecoveryToken, validateRecoveryToken } from "@/lib/recovery/store";
 import type { RecoveryCycleId } from "@/lib/recovery/types";
@@ -202,40 +200,6 @@ export const Route = createFileRoute("/api/public/payment")({
         const transaction: string = String(data.transactionId);
         const amount = order.totals.total / 100;
 
-        // Purchase event for X, sent once per payment (conversion_id = transaction id, same one the browser sends).
-        const firePurchase = async (txId: string) =>
-          sendXPurchase({
-            conversionId: txId,
-            value: amount,
-            contents: (order.products as { code: string; name: string; unit_price: number; quantity: number }[]).map((p) => ({
-              id: p.code,
-              name: p.name,
-              price: p.unit_price / 100,
-              quantity: p.quantity,
-            })),
-            sourceUrl: `${origin}/checkout`,
-            identifiers: {
-              email: parsed.data.customer.email,
-              phone: parsed.data.customer.phone,
-              ip,
-              userAgent: request.headers.get("user-agent") || undefined,
-              twclid: parsed.data.tracking?.["twclid"],
-            },
-          });
-
-        const tikTokContents = (order.products as { code: string; name: string; unit_price: number; quantity: number }[]).map((p) => ({
-          content_id: p.code,
-          content_type: "product" as const,
-          content_name: p.name,
-          price: p.unit_price / 100,
-          quantity: p.quantity,
-        }));
-        const tikTokUser = tikTokRequestUser(request, parsed.data.tracking?.["ttclid"], {
-          email: parsed.data.customer.email,
-          phone: parsed.data.customer.phone,
-          document: parsed.data.customer.document,
-        });
-
         const visitorId = recovery?.visitorId || `anon_${code}`;
         const itemCount = items.reduce((sum, i) => sum + i.qty, 0);
         const recordOrder = (status: "PENDING" | "PAID" | "CANCELLED" | "FAILED") => {
@@ -263,13 +227,6 @@ export const Route = createFileRoute("/api/public/payment")({
           const outcome = cardOutcome(data);
           if (outcome === "PAID") {
             recordOrder("PAID");
-            await Promise.all([
-              firePurchase(transaction),
-              sendTikTokEvent(
-                process.env["TIKTOK_ACCESS_TOKEN"],
-                buildTikTokPayload("Purchase", `card-${transaction}`, { currency: "BRL", value: amount, contents: tikTokContents }, `${origin}/checkout`, tikTokUser),
-              ),
-            ]);
             return json({ status: "PAID", code, amount, transaction });
           }
           // The public key is meant for the browser 3DS SDK (the secret key never leaves the server).
@@ -299,13 +256,6 @@ export const Route = createFileRoute("/api/public/payment")({
         }
         const pixScreenStatus = screenStatus(data.transactionStatus ?? data.status);
         recordOrder(pixScreenStatus);
-        await Promise.all([
-          firePurchase(transaction),
-          sendTikTokEvent(
-            process.env["TIKTOK_ACCESS_TOKEN"],
-            buildTikTokPayload("Purchase", `pix-${transaction}`, { currency: "BRL", value: amount, contents: tikTokContents }, `${origin}/checkout`, tikTokUser),
-          ),
-        ]);
         const expiresAt = typeof data.pix?.expiresAt === "string" ? data.pix.expiresAt : null;
         return json({ transaction, code, amount, status: pixScreenStatus, pix, qrSvg, expiresAt });
       },
