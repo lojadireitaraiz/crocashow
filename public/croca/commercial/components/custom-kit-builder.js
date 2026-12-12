@@ -87,7 +87,7 @@ export function mountCustomKitBuilder(afterSectionEl) {
       : `<li><span>Escolha ${targetSize} pacotes ao lado para montar seu mix</span></li>`;
 
     const statusLine = state.isComplete
-      ? `Kit completo (${state.selectedCount}/${targetSize}) · Frete grátis garantido!`
+      ? `Kit completo (${state.selectedCount}/${targetSize}) · Correios Grátis (11–14d úteis)`
       : `Faltam ${state.remaining} ${state.remaining === 1 ? "pacote" : "pacotes"} para completar seu kit (${state.selectedCount}/${targetSize}).`;
 
     section.innerHTML = `
@@ -95,7 +95,7 @@ export function mountCustomKitBuilder(afterSectionEl) {
         <div class="center">
           <span class="eyebrow">Kit personalizado</span>
           <h2 id="titulo-kit-personalizado-cm">Monte o seu <em>mix do seu jeito</em>.</h2>
-          <p class="lead">Escolha o tamanho do kit e combine livremente qualquer um dos 7 sabores — todos os kits já garantem frete grátis.</p>
+          <p class="lead">Escolha o tamanho do kit e combine livremente qualquer um dos 7 sabores — todos os pedidos contam com Correios Grátis (11 a 14 dias úteis).</p>
         </div>
 
         <div class="cm-builder">
@@ -119,10 +119,10 @@ export function mountCustomKitBuilder(afterSectionEl) {
             </div>
             <ul class="cm-selected-list">${selectedItemsHtml}</ul>
             <div class="cm-summary-rows">
-              <div class="cm-summary-row"><span>Subtotal (${state.selectedCount} pct)</span><span>${formatBRL(state.pricing.subtotal)}</span></div>
-              <div class="cm-summary-row"><span>Frete</span><strong style="color:var(--color-success)">${state.pricing.freeShipping ? "Grátis" : "Grátis com 3+ pct"}</strong></div>
-              <div class="cm-summary-row is-save"><span>Com cupom ${DEFAULT_COUPON} (15%)</span><span>${formatBRL(state.pricing.totalWithCoupon)}</span></div>
-              <div class="cm-summary-row is-total"><span>Total no carrinho</span><span>${formatBRL(state.pricing.subtotal)}</span></div>
+              <div class="cm-summary-row"><span>Subtotal no Pix (${state.selectedCount} pct)</span><span>${formatBRL(state.pricing.subtotal)}</span></div>
+              <div class="cm-summary-row"><span>Frete</span><strong style="color:var(--color-success)">Correios Grátis (11–14d úteis)</strong></div>
+              <div class="cm-summary-row is-save"><span>Com ${DEFAULT_COUPON} (1ª compra · Pix)</span><span>${formatBRL(state.pricing.totalWithCoupon)}</span></div>
+              <div class="cm-summary-row is-total"><span>Total no Pix (sem cupom)</span><span>${formatBRL(state.pricing.subtotal)}</span></div>
             </div>
             <button
               type="button"

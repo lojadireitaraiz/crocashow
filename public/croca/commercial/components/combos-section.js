@@ -100,12 +100,12 @@ export function mountCombosSection(afterSectionEl) {
               <div class="cm-combo-card__thumbs">${chips}</div>
               <div class="cm-combo-card__pricing">
                 <div>
-                  <span class="cm-combo-card__old">${formatBRL(pricing.oldSubtotal)}</span>
-                  <span class="cm-combo-card__now">${formatBRL(pricing.subtotal)}</span>
+                  <span class="cm-combo-card__old">Cartão: ${formatBRL(pricing.oldSubtotal)}</span>
+                  <span class="cm-combo-card__now">${formatBRL(pricing.subtotal)} no Pix</span>
                 </div>
                 <div class="cm-combo-card__pix">
-                  Com ${DEFAULT_COUPON}: ${formatBRL(pricing.totalWithCoupon)}<br>
-                  ${pricing.freeShipping ? `Frete grátis · econ. ${formatBRL(pricing.totalSavingsWithCoupon)}` : `${formatBRL(pricing.unitWithCoupon)}/pct`}
+                  1ª compra Pix (${DEFAULT_COUPON}): ${formatBRL(pricing.totalWithCoupon)}<br>
+                  Correios Grátis (11–14d úteis) · ${formatBRL(pricing.unitWithCoupon)}/pct
                 </div>
               </div>
               <button type="button" class="btn btn--primary cm-combo-card__btn" data-cm-combo="${esc(combo.id)}">
@@ -120,17 +120,17 @@ export function mountCombosSection(afterSectionEl) {
       <div class="wrap center">
         <span class="eyebrow">Kits &amp; Combos por quantidade e sabor</span>
         <h2 id="titulo-combos-cm">Escolha seu kit pronto — de <em>500 g a 2,5 kg</em>.</h2>
-        <p class="lead">Mais combinações de sabores e quantidades com todas as embalagens de 250 g visíveis. Todos contam com <strong>Correios Grátis</strong>, <strong>${DEFAULT_COUPON}</strong> (15% OFF no Pix) ou cartão em até 5x.</p>
-        <div class="cm-milestones" aria-label="Escada de vantagens progressivas">
+        <p class="lead">Combinações de sabores e quantidades com todas as embalagens de 250 g visíveis. Todos os pedidos contam com <strong>Correios Grátis (Econômico · 11 a 14 dias úteis)</strong>, <strong>${DEFAULT_COUPON}</strong> (15% OFF no Pix na 1ª compra, não cumulativo) ou cartão integral em até 5x.</p>
+        <div class="cm-milestones" aria-label="Sugestões de tamanho de kit">
           <div class="cm-milestone">
             <span class="cm-milestone__step">750 g · 3 pacotes</span>
-            <strong>Trio mais pedido</strong>
-            <p>Leve 3 sabores diferentes por R$ 91,52 no Pix com ${DEFAULT_COUPON} e Correios Grátis.</p>
+            <strong>Trio 3 sabores</strong>
+            <p>3 × R$ 38,24 = R$ 114,72 no Pix; com ${DEFAULT_COUPON} (1ª compra), sai por R$ 97,51 e Correios Grátis.</p>
           </div>
           <div class="cm-milestone">
             <span class="cm-milestone__step">1,25 kg · 5 pacotes</span>
-            <strong>Degustação para dividir</strong>
-            <p>Cinco sabores no mesmo envio com Correios Grátis e 15% OFF no Pix.</p>
+            <strong>Degustação 5 sabores</strong>
+            <p>Cinco sabores no mesmo envio com Correios Grátis (11–14d úteis) e 15% OFF no Pix na 1ª compra.</p>
           </div>
           <div class="cm-milestone">
             <span class="cm-milestone__step">1,75 kg a 2,5 kg · 7 a 10 pacotes</span>

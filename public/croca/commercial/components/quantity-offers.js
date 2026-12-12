@@ -71,19 +71,19 @@ export function mountQuantityOffers(qtyRowEl) {
 
     let footerMsg = "";
     if (active && active.qty === 3) {
-      footerMsg = `<strong>3 pacotes (750 g) selecionados</strong> · <strong>Frete grátis</strong> + ${DEFAULT_COUPON} (${formatBRL(active.pricing.totalWithCoupon)} no Pix). Clique em <strong>Adicionar ao carrinho</strong> abaixo.`;
+      footerMsg = `<strong>3 pacotes (750 g) selecionados</strong> · <strong>Correios Grátis</strong> + ${DEFAULT_COUPON} (${formatBRL(active.pricing.totalWithCoupon)} na 1ª compra no Pix). Clique em <strong>Adicionar ao carrinho</strong> abaixo.`;
     } else if (active && active.qty === 2) {
-      footerMsg = `<strong>2 pacotes (500 g) selecionados</strong> · dica: com 3 pacotes você libera <strong>frete grátis</strong> (economiza R$ 9,90).`;
+      footerMsg = `<strong>2 pacotes (500 g) selecionados</strong> · <strong>Correios Grátis</strong> (11–14d úteis) + ${DEFAULT_COUPON} (${formatBRL(active.pricing.totalWithCoupon)} na 1ª compra no Pix).`;
     } else if (active && active.qty === 1) {
-      footerMsg = `<strong>1 pacote (250 g) selecionado</strong> · leve 3 pacotes e economize R$ 9,90 no frete + 15% no cupom <strong>${DEFAULT_COUPON}</strong>.`;
+      footerMsg = `<strong>1 pacote (250 g) selecionado</strong> · ${formatBRL(active.pricing.totalWithCoupon)} no Pix na 1ª compra com <strong>${DEFAULT_COUPON}</strong> e <strong>Correios Grátis</strong>.`;
     } else {
       footerMsg = `<strong>${selectedQty} pacotes (${selectedQty * 250} g) selecionados</strong> · clique em <strong>Adicionar ao carrinho</strong> abaixo.`;
     }
 
     container.innerHTML = `
       <div class="cm-qty-offers__head">
-        <p class="cm-qty-offers__title">Escolha sua oferta (${esc(flavor.title)})</p>
-        <span class="cm-qty-offers__hint">3 pct = Frete grátis</span>
+        <p class="cm-qty-offers__title">Escolha sua quantidade (${esc(flavor.title)})</p>
+        <span class="cm-qty-offers__hint">Correios Grátis em qualquer pedido</span>
       </div>
       <div class="cm-tiers cm-tiers--3" role="group" aria-label="Ofertas de 1, 2 ou 3 pacotes">${cards}</div>
       <p class="cm-qty-offers__note">${footerMsg}</p>`;

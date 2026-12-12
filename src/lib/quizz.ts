@@ -285,7 +285,7 @@ export function computeQuizRecommendation(answers: QuizAnswers): QuizRecommendat
       "Para presentear, o visual das embalagens Crocá chama atenção na hora — e o mix com 3 sabores cria uma experiência de degustação inesquecível.";
   } else if (occasion === "compartilhar") {
     occasionTip =
-      "Para compartilhar, levar 3 sabores (750 g) evita disputa pelo último morango e ainda libera a condição de frete grátis acima de R$ 97.";
+      "Para compartilhar, levar 3 sabores (750 g) evita disputa pelo último morango e permite provar combinações diferentes com Correios Grátis (11 a 14 dias úteis).";
   }
 
   const primary = getFlavorProfile(primaryId);
@@ -341,7 +341,7 @@ export const HERO_MEDIA_SLIDES = [
     src: "/croca/embalagens/mix-3-sabores.webp?v=3",
     thumb: "/croca/embalagens/mix-3-sabores.webp?v=3",
     label: "Mix 3 sabores (750 g)",
-    caption: "Mix Crocá com 3 pacotes de 250 g: ideal para provar sabores e aproveitar frete grátis.",
+    caption: "Mix Crocá com 3 pacotes de 250 g: ideal para provar sabores diferentes com Correios Grátis.",
   },
 ];
 
@@ -443,10 +443,10 @@ export const HOME_FAQS = [
   },
   {
     q: "Em quanto tempo meu pedido chega e quanto custa o frete?",
-    a: "Despachamos de São Paulo em até 24 horas úteis após a confirmação do pagamento. No checkout você conta com Correios Grátis para todo o Brasil, além das opções pagas Correios SEDEX e Correios Expresso para receber ainda mais rápido.",
+    a: "Despachamos de São Paulo - SP em até 24 horas úteis após a confirmação do pagamento. Em qualquer pedido você conta com Correios Grátis (Envio Econômico · 11 a 14 dias úteis) para todo o Brasil. Também oferecemos no checkout Correios SEDEX (R$ 25,45 · 9 a 12 dias úteis) e Correios Expresso (R$ 27,36 · 6 a 8 dias úteis).",
   },
   {
     q: "Quais são as formas de pagamento?",
-    a: "Aceitamos Pix (com aprovação na hora e 15% OFF automático no cupom PRIMEIRA15) e Cartão de Crédito em até 5x.",
+    a: "Aceitamos Pix (com aprovação na hora) e Cartão de Crédito em até 5x sem juros pelo preço integral (ex.: R$ 57,08 nos sabores tradicionais). No Pix, o valor unitário é R$ 38,24, e na 1ª compra o cupom PRIMEIRA15 (pré-aplicado no carrinho e não cumulativo) aplica 15% OFF no Pix, reduzindo para R$ 32,50 por pacote.",
   },
 ];

@@ -77,7 +77,9 @@ function SummaryBody({
                 <p className="text-sm font-bold sm:text-base">{formatBRL(kit.oldPrice * qty)}</p>
               ) : (
                 <>
-                  <p className="text-xs text-muted-foreground line-through">{formatBRL(kit.oldPrice * qty)}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    Cartão: <span className="line-through">{formatBRL(kit.oldPrice * qty)}</span>
+                  </p>
                   <p className="text-sm font-bold sm:text-base">{formatBRL(kit.price * qty)}</p>
                 </>
               )}
@@ -114,13 +116,20 @@ function SummaryBody({
             </p>
           </div>
         ) : coupon ? (
-          <div className="flex items-center justify-between rounded-lg bg-success-soft px-3 py-2 text-sm">
-            <span className="flex items-center gap-2 font-semibold text-success">
-              <Tag className="size-4" aria-hidden="true" /> {coupon} · {Math.round((COUPONS[coupon] || 0) * 100)}% OFF
-            </span>
-            <button type="button" onClick={() => onCoupon(null)} className="text-muted-foreground hover:text-destructive" aria-label="Remover cupom">
-              <X className="size-4" />
-            </button>
+          <div className="rounded-lg bg-success-soft px-3 py-2 text-sm">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2 font-semibold text-success">
+                <Tag className="size-4" aria-hidden="true" /> {coupon} · {Math.round((COUPONS[coupon] || 0) * 100)}% OFF
+              </span>
+              <button type="button" onClick={() => onCoupon(null)} className="text-muted-foreground hover:text-destructive" aria-label="Remover cupom">
+                <X className="size-4" />
+              </button>
+            </div>
+            {coupon === "PRIMEIRA15" && (
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                1ª compra no Pix (pré-aplicado · não cumulativo).
+              </p>
+            )}
           </div>
         ) : (
           <form onSubmit={apply} className="flex gap-2">
@@ -160,7 +169,9 @@ function SummaryBody({
           <dd className="text-xl font-extrabold text-primary sm:text-2xl">{formatBRL(s.total)}</dd>
         </div>
         {!isCard && s.oldSubtotal > s.subtotal && (
-          <p className="text-right text-xs font-semibold text-success">Você economiza {formatBRL(s.oldSubtotal - s.subtotal + s.discount)}</p>
+          <p className="text-right text-xs font-semibold text-success">
+            {formatBRL(s.oldSubtotal - s.subtotal + s.discount)} abaixo do preço integral no cartão
+          </p>
         )}
       </dl>
     </div>

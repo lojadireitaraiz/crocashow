@@ -47,42 +47,6 @@ export type ProductProcessSection = {
   steps: ProductProcessStep[];
 };
 
-export type StoreReview = {
-  flavor: string;
-  text: string;
-  author: string;
-  city: string;
-};
-
-export const STORE_REVIEWS_SUMMARY = {
-  rating: "4,9",
-  ratingLabel: "4,9 / 5",
-  ordersCount: "mais de 1.280 pedidos",
-  shortCount: "1.280+ avaliações",
-  repeatRate: "98% dizem que comprariam de novo",
-} as const;
-
-export const STORE_REVIEWS: StoreReview[] = [
-  {
-    flavor: "Ao Leite & Rubi · 3 pacotes",
-    text: "“Achei que fosse só mais um bombom, mas o morango por dentro realmente estala! Chegou super bem embalado pelos Correios e o pacote de 250 g rende bastante.”",
-    author: "Camila Ferreira",
-    city: "Campinas, SP",
-  },
-  {
-    flavor: "Limão Siciliano · 2 pacotes",
-    text: "“O azedinho do morango com o chocolate de limão siciliano não fica enjoativo. Paguei no Pix com o desconto automático e recebi o código de rastreio no dia seguinte.”",
-    author: "Rafael Nogueira",
-    city: "Belo Horizonte, MG",
-  },
-  {
-    flavor: "Preto Zero & 70% Cacau · 3 pacotes",
-    text: "“Finalmente um doce zero açúcar que não tem gosto artificial. Comprei 3 pacotes para dividir no trabalho e acabou antes do fim da semana.”",
-    author: "Juliana Prado",
-    city: "Curitiba, PR",
-  },
-];
-
 export type CatalogProductRecord = {
   // 18 campos comerciais e cadastrais obrigatórios
   id: string;
@@ -294,7 +258,8 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
       },
       {
         question: "Como funciona o frete e o pagamento?",
-        answer: "As regras são exatamente as mesmas da loja Crocá: Correios Grátis para todo o Brasil (com opções SEDEX e Expresso no checkout), Pix com cupom PRIMEIRA15 ou cartão em até 5x.",
+        answer:
+          "As regras são exatamente as mesmas da loja Crocá: Correios Grátis (Envio Econômico · 11 a 14 dias úteis) para todo o Brasil em qualquer pedido, além das opções pagas SEDEX (R$ 25,45 · 9 a 12 dias úteis) e Expresso (R$ 27,36 · 6 a 8 dias úteis) no checkout, com despacho de São Paulo - SP em até 24 h úteis. No pagamento, o cupom PRIMEIRA15 dá 15% OFF na 1ª compra no Pix (pré-aplicado e não cumulativo), ou você pode parcelar no cartão em até 5x pelo preço integral.",
       },
     ],
     ctaLabel: "QUERO EXPERIMENTAR",
@@ -452,7 +417,8 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
       },
       {
         question: "Posso finalizar junto com outros itens Crocá no mesmo checkout?",
-        answer: "Sim, o item utiliza o mesmo carrinho, cupom PRIMEIRA15 e regras de envio de toda a loja.",
+        answer:
+          "Sim, o item utiliza o mesmo carrinho, cupom PRIMEIRA15 (15% OFF na 1ª compra exclusivamente no Pix, pré-aplicado e não cumulativo) e regras de envio de toda a loja (Correios Grátis Econômico 11 a 14 dias úteis ou opções pagas SEDEX e Expresso no checkout).",
       },
     ],
     ctaLabel: "DESCOBRIR GRAPE NOIR",
@@ -604,7 +570,8 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
       },
       {
         question: "O cupom PRIMEIRA15 funciona neste produto?",
-        answer: "Sim, o cupom PRIMEIRA15 aplica 15% de desconto no Pix seguindo as mesmas regras do carrinho Crocá.",
+        answer:
+          "Sim, o cupom PRIMEIRA15 aplica 15% de desconto na 1ª compra exclusivamente no Pix (pré-aplicado no carrinho e não cumulativo), seguindo as mesmas regras da loja Crocá.",
       },
     ],
     ctaLabel: "EXPERIMENTAR BANANA BITES",
@@ -755,8 +722,9 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
         answer: "A lista oficial de ingredientes e alergênicos está pendente de cadastro comercial. Em caso de alergia a oleaginosas, leite ou traços, aguarde a confirmação do rótulo definitivo.",
       },
       {
-        question: "Posso aproveitar o frete grátis comprando mais itens?",
-        answer: "Sim! Todas as compras na loja seguem as mesmas condições de entrega: Correios Grátis e opções SEDEX e Expresso no checkout.",
+        question: "Como funciona o frete para este produto?",
+        answer:
+          "Todas as compras na loja seguem as mesmas condições de entrega: Correios Grátis (Envio Econômico · 11 a 14 dias úteis) para todo o Brasil em qualquer pedido, além das opções pagas SEDEX (R$ 25,45 · 9 a 12 dias úteis) e Expresso (R$ 27,36 · 6 a 8 dias úteis) no checkout, com despacho de São Paulo - SP em até 24 h úteis.",
       },
     ],
     ctaLabel: "QUERO ALMOND CRUNCH",
@@ -908,7 +876,8 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
       },
       {
         question: "Como funciona a entrega?",
-        answer: "Despacho a partir de São Paulo (SP) com Correios Grátis para todo o Brasil e opções pagas SEDEX e Expresso no checkout.",
+        answer:
+          "Despacho a partir de São Paulo - SP em até 24 h úteis após confirmação, com Correios Grátis (Envio Econômico · 11 a 14 dias úteis) para todo o Brasil e opções pagas SEDEX (R$ 25,45 · 9 a 12 dias úteis) e Expresso (R$ 27,36 · 6 a 8 dias úteis) no checkout.",
       },
     ],
     ctaLabel: "DESCOBRIR PISTACHIO DARK",
@@ -1519,7 +1488,8 @@ export const NEW_PRODUCTS: CatalogProductRecord[] = [
       },
       {
         question: "Posso usar o cupom PRIMEIRA15 no checkout?",
-        answer: "Sim, o cupom PRIMEIRA15 aplica 15% OFF no pagamento via Pix, mantendo as mesmas regras de toda a loja Crocá.",
+        answer:
+          "Sim, o cupom PRIMEIRA15 aplica 15% OFF na 1ª compra exclusivamente no pagamento via Pix (pré-aplicado no carrinho e não cumulativo), mantendo as mesmas regras de toda a loja Crocá.",
       },
     ],
     ctaLabel: "DESCOBRIR A SELEÇÃO",

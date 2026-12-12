@@ -84,7 +84,7 @@ function render() {
 
   const benefitStrip = `
     <div class="psc-ship">
-      <p class="psc-ship-msg">Você ganhou <strong>Frete Grátis!</strong>${state.coupon ? ` · <strong>${esc(state.coupon)}</strong> -${Math.round((COUPONS[state.coupon] || 0) * 100)}% no Pix` : ""}</p>
+      <p class="psc-ship-msg"><strong>Correios Grátis</strong> (Econômico · 11–14 dias úteis)${state.coupon ? ` · <strong>${esc(state.coupon)}</strong> -${Math.round((COUPONS[state.coupon] || 0) * 100)}% na 1ª compra no Pix` : ""}</p>
       <div class="psc-ship-bar" aria-hidden="true"><span></span></div>
     </div>`;
 
@@ -114,8 +114,8 @@ function render() {
       </div>
       <div class="psc-item-side">
         <button type="button" class="psc-remove" data-psc="remove" data-id="${kit.id}" aria-label="Remover item">${ICON.x}</button>
-        <span class="psc-old">${formatBRL(kit.oldPrice * qty)}</span>
-        <span class="psc-price">${formatBRL(kit.price * qty)}</span>
+        <span class="psc-old" title="Preço no cartão">${formatBRL(kit.oldPrice * qty)}</span>
+        <span class="psc-price">${formatBRL(kit.price * qty)} Pix</span>
       </div>
     </div>`).join("");
 
@@ -125,12 +125,12 @@ function render() {
     : up.price;
   const upsell = `
     <div class="psc-upsell">
-      <div class="psc-upsell-head">Leve junto com <span class="psc-upsell-badge">${pct(up)}% OFF</span> !</div>
+      <div class="psc-upsell-head">Complete seu mix</div>
       <div class="psc-upsell-row">
         <img src="${up.image}" alt="" width="48" height="48">
         <div class="psc-upsell-info">
           <p class="psc-upsell-name">${esc(PRODUCT_NAME)} ${esc(up.title)} (${esc(up.dose)})</p>
-          <p class="psc-upsell-price"><s>${formatBRL(up.oldPrice)}</s> <strong>${formatBRL(upPixPrice)}</strong></p>
+          <p class="psc-upsell-price"><span>Cartão:</span> <s>${formatBRL(up.oldPrice)}</s> · <strong>${formatBRL(upPixPrice)}</strong> <span>no Pix</span></p>
         </div>
         <button type="button" class="psc-upsell-btn" data-psc="upsell" aria-label="Adicionar ${esc(up.title)} ao carrinho">${ICON.cart}</button>
         <span class="psc-upsell-chev" aria-hidden="true">${ICON.chev}</span>
@@ -150,14 +150,14 @@ function render() {
   const pixTotal = Math.round(Math.max(0, s.subtotal - s.discount) * 100) / 100;
 
   footer.innerHTML = `
-    <div class="psc-row"><span class="psc-label">${ICON.truck} Envio</span><span class="psc-free">Grátis (Correios)</span></div>
-    <div class="psc-row"><span class="psc-label">${ICON.coupon} Cupom</span>${cupomValue}</div>
+    <div class="psc-row"><span class="psc-label">${ICON.truck} Envio</span><span class="psc-free">Correios Grátis (11–14d úteis)</span></div>
+    <div class="psc-row"><span class="psc-label">${ICON.coupon} Cupom (1ª compra · Pix)</span>${cupomValue}</div>
     ${cupomForm}
     <div class="psc-totals">
-      <div class="psc-sum"><span>Subtotal (${s.count} ${s.count === 1 ? "pacote" : "pacotes"})</span><span>${formatBRL(s.subtotal)}</span></div>
-      ${s.discount ? `<div class="psc-sum psc-sum-discount"><span>Desconto Pix (${esc(state.coupon)})</span><span>- ${formatBRL(s.discount)}</span></div>` : ""}
+      <div class="psc-sum"><span>Subtotal no Pix (${s.count} ${s.count === 1 ? "pacote" : "pacotes"})</span><span>${formatBRL(s.subtotal)}</span></div>
+      ${s.discount ? `<div class="psc-sum psc-sum-discount"><span>Desconto 1ª compra Pix (${esc(state.coupon)})</span><span>- ${formatBRL(s.discount)}</span></div>` : ""}
       <div class="psc-total"><span>Total no Pix</span><span>${formatBRL(pixTotal)}</span></div>
-      <p class="psc-installments">ou até 5x de ${formatBRL(cardSummary.installment)} no cartão · SEDEX/Expresso no checkout</p>
+      <p class="psc-installments">Cartão integral: até 5x de ${formatBRL(cardSummary.installment)} sem juros (${formatBRL(cardSummary.subtotal)}) · SEDEX R$ 25,45 (9–12d) ou Expresso R$ 27,36 (6–8d) no checkout</p>
     </div>
     <button type="button" class="psc-checkout" data-psc="checkout">FINALIZAR COMPRA</button>
     <button type="button" class="psc-link" data-psc="close">Continuar comprando</button>`;

@@ -352,7 +352,7 @@ export function buildAovKitOptions(
       savingsBrl: savings,
       marginPct,
       inStock: stockSet.has(primary.id) && stockSet.has(second.id),
-      badge: "Mais pedido em dupla",
+      badge: "Dupla · 500 g",
       image: "/croca/embalagens/linha-completa.webp?v=3",
     });
   }
@@ -384,7 +384,7 @@ export function buildAovKitOptions(
       savingsBrl: savings,
       marginPct,
       inStock: stockSet.has(primary.id) && stockSet.has(second.id) && stockSet.has(third.id),
-      badge: "Frete Grátis + Maior desconto",
+      badge: "Trio · Correios Grátis",
       image: "/croca/embalagens/mix-3-sabores.webp?v=3",
     });
   }

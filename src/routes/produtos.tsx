@@ -71,7 +71,7 @@ function ProdutosPage() {
               Além da nossa linha clássica de morango liofilizado em 7 sabores, conheça os 10 novos produtos da expansão Crocá — frutas com chocolate, nuts, tâmaras recheadas e snacks liofilizados.
             </p>
             <p className="mt-4 text-xs leading-relaxed text-[#7D6660]">
-              Os 10 lançamentos estão abertos com <strong className="font-semibold text-[#3A1D18]">preço temporário para teste</strong>; fichas técnicas finais (ingredientes, tabela nutricional e alergênicos) aguardam cadastro oficial.
+              <strong className="font-semibold text-[#3A1D18]">Transparência de preço e envio:</strong> os 10 lançamentos estão com preço temporário para teste. O cupom <strong className="font-semibold text-[#3A1D18]">PRIMEIRA15</strong> (pré-aplicado no carrinho e não cumulativo) garante 15% OFF na 1ª compra no Pix; no cartão vale o preço integral em até 5x. Envio com <strong className="font-semibold text-[#3A1D18]">Correios Grátis (Econômico · 11 a 14 dias úteis)</strong> em qualquer pedido, saindo de São Paulo - SP em até 24 h úteis. Fichas técnicas finais aguardam cadastro oficial.
             </p>
           </div>
 
@@ -116,9 +116,12 @@ function ProdutosPage() {
 
           <div className="flex shrink-0 items-center justify-between gap-4 sm:flex-col sm:items-end">
             <div className="text-left tabular-nums sm:text-right">
-              <span className="block text-xs text-[#7D6660] line-through">{STRAWBERRY_CLASSIC.oldPriceLabel}</span>
+              <span className="block text-xs text-[#7D6660]">
+                Cartão: <span className="line-through">{STRAWBERRY_CLASSIC.oldPriceLabel}</span>
+              </span>
               <span className="text-xl font-extrabold text-[#C21A35]">{STRAWBERRY_CLASSIC.pixPriceLabel}</span>
-              <span className="ml-1 text-xs font-semibold text-[#6E5650]">no Pix</span>
+              <span className="ml-1 text-xs font-semibold text-[#3A1D18]">no Pix c/ PRIMEIRA15</span>
+              <span className="block text-[11px] text-[#6E5650]">R$ 38,24 − 15% (1ª compra · s/ cupom: R$ 38,24)</span>
             </div>
             <a
               href={STRAWBERRY_CLASSIC.href}
@@ -217,11 +220,16 @@ function ProdutosPage() {
                   <div className="mt-auto pt-5">
                     <div className="flex items-baseline justify-between gap-2 border-t border-[#F3E6DE] pt-4 tabular-nums">
                       <div>
-                        <span className="block text-xs text-[#7D6660] line-through">{formatBRL(product.price)}</span>
+                        <span className="block text-xs text-[#7D6660]">
+                          Cartão: <span className="line-through">{formatBRL(product.price)}</span>
+                        </span>
                         <div className="flex items-baseline gap-1.5">
                           <span className="text-xl font-extrabold text-[#C21A35]">{formatBRL(pixTestPrice)}</span>
-                          <span className="text-xs font-semibold text-[#6E5650]">no Pix</span>
+                          <span className="text-xs font-semibold text-[#3A1D18]">no Pix (1ª compra)</span>
                         </div>
+                        <span className="block text-[11px] text-[#6E5650]">
+                          {formatBRL(product.promoPrice)} − 15% PRIMEIRA15
+                        </span>
                       </div>
                       <Link
                         to="/produto/$slug"

@@ -156,9 +156,6 @@ export function StoreChrome({
             >
               Quizz
             </Link>
-            <a href="/#avaliacoes" className="shrink-0 whitespace-nowrap transition-colors hover:text-[#C21A35]">
-              Avaliações
-            </a>
             <a href="/rastreio" className="shrink-0 whitespace-nowrap transition-colors hover:text-[#C21A35]">
               Rastrear pedido
             </a>
@@ -211,9 +208,6 @@ export function StoreChrome({
             <Link to="/quizz" className="py-2.5 font-semibold text-[#C21A35]" onClick={() => setMenuOpen(false)}>
               Quizz de sabor
             </Link>
-            <a href="/#avaliacoes" className="py-2.5 text-[#2A1512] hover:text-[#C21A35]" onClick={() => setMenuOpen(false)}>
-              Avaliações
-            </a>
             <a href="/rastreio" className="py-2.5 text-[#2A1512] hover:text-[#C21A35]" onClick={() => setMenuOpen(false)}>
               Rastrear pedido
             </a>
@@ -253,11 +247,6 @@ export function StoreChrome({
                   <Link to="/quizz" className="transition-colors hover:text-white">
                     Quizz de sabor
                   </Link>
-                </li>
-                <li>
-                  <a href="/#avaliacoes" className="transition-colors hover:text-white">
-                    Avaliações
-                  </a>
                 </li>
                 <li>
                   <a href="/perguntas-frequentes" className="transition-colors hover:text-white">
@@ -311,7 +300,7 @@ export function StoreChrome({
 
           <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-[#FFF8F1]/65 sm:flex-row sm:items-center sm:justify-between">
             <span>© 2026 Crocá. Todos os direitos reservados.</span>
-            <span>Pagamento seguro via Pix e Cartão em até 5x · Correios Grátis</span>
+            <span>Pagamento seguro via Pix e Cartão em até 5x · Correios Grátis (11–14d úteis)</span>
           </div>
         </div>
       </footer>

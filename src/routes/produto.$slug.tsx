@@ -3,8 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { StoreChrome, addToStoreCart } from "@/components/store/StoreChrome";
 import { ProductImage } from "@/components/store/ProductImage";
 import {
-  STORE_REVIEWS,
-  STORE_REVIEWS_SUMMARY,
   STRAWBERRY_CLASSIC,
   computeTestPixPrice,
   findCatalogProductBySlug,
@@ -65,18 +63,6 @@ function buildProductJsonLd(product: CatalogProductRecord) {
   };
 }
 
-function FiveStars({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <span className="inline-flex items-center gap-0.5 text-[#C21A35]" aria-hidden="true">
-      {Array.from({ length: 5 }).map((_, idx) => (
-        <svg key={idx} className={className} viewBox="0 0 20 20" fill="currentColor">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.176 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 function ProductDetailRoute() {
   const { slug } = Route.useParams();
   const product = findCatalogProductBySlug(slug);
@@ -130,8 +116,9 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
   const pixSummary = summarize([{ id: product.id, qty }], { coupon: "PRIMEIRA15" });
   const cardSummary = summarize([{ id: product.id, qty }], { coupon: null, method: "card" });
   const totalPix = pixSummary.total;
+  const totalPixBase = pixSummary.subtotal;
+  const pixCouponDiscount = pixSummary.discount;
   const totalOld = cardSummary.subtotal;
-  const totalSave = Math.max(0, Math.round((totalOld - totalPix) * 100) / 100);
   const cardInstallment = cardSummary.installment;
 
   const handleAdd = () => {
@@ -298,17 +285,7 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
               <span>{product.shortDescription}</span>
             </div>
 
-            <a
-              href="#avaliacoes"
-              className="mt-2.5 inline-flex items-center gap-2 text-xs font-semibold text-[#6E5650] transition-colors hover:text-[#C21A35] sm:text-[13px]"
-            >
-              <FiveStars className="size-3.5" />
-              <strong className="font-extrabold text-[#3A1D18] tabular-nums">{STORE_REVIEWS_SUMMARY.rating}</strong>
-              <span aria-hidden="true">·</span>
-              <span>{STORE_REVIEWS_SUMMARY.shortCount}</span>
-            </a>
-
-            <p className="mt-2 text-sm font-bold text-[#3A1D18]">{product.name}</p>
+            <p className="mt-2.5 text-sm font-bold text-[#3A1D18]">{product.name}</p>
 
             <h1
               id="titulo-produto"
@@ -326,22 +303,26 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
                 <span className="text-3xl font-extrabold tracking-tight text-[#C21A35] sm:text-4xl">
                   {formatBRL(totalPix)}
                 </span>
-                <span className="text-sm font-bold text-[#3A1D18]">no Pix</span>
-                <span className="text-sm text-[#7D6660] line-through">{formatBRL(totalOld)}</span>
+                <span className="text-sm font-bold text-[#3A1D18]">no Pix com PRIMEIRA15 (1ª compra)</span>
               </div>
 
-              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6E5650] tabular-nums sm:text-[13px]">
-                <strong className="font-bold text-[#1E7A4C]">Economize {formatBRL(totalSave)}</strong>
-                <span aria-hidden="true">·</span>
-                <span>Cupom PRIMEIRA15 aplicado</span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  ou {MAX_INSTALLMENTS}x de {formatBRL(cardInstallment)} no cartão
-                </span>
+              <p className="mt-1.5 text-xs text-[#6E5650] tabular-nums sm:text-[13px]">
+                Preço no cartão (integral):{" "}
+                <span className="line-through">{formatBRL(totalOld)}</span> (até {MAX_INSTALLMENTS}x de{" "}
+                {formatBRL(cardInstallment)} sem desconto)
+              </p>
+
+              <p className="mt-2 text-xs leading-relaxed text-[#523E39] tabular-nums sm:text-[13px]">
+                <strong className="font-semibold text-[#1E7A4C]">Cálculo:</strong>{" "}
+                {formatBRL(totalPixBase)} (preço teste no Pix) − 15% ({formatBRL(pixCouponDiscount)} do cupom{" "}
+                <strong className="font-semibold text-[#3A1D18]">PRIMEIRA15</strong>) = {formatBRL(totalPix)}. Sem cupom
+                ou a partir da 2ª compra: {formatBRL(totalPixBase)} no Pix.
               </p>
 
               <p className="mt-2.5 border-t border-[#F3E6DE] pt-2.5 text-xs leading-relaxed text-[#7D6660]">
-                <strong className="font-semibold text-[#3A1D18]">Preço temporário para teste</strong> · Referência de embalagem 250 g sujeita à confirmação comercial oficial.
+                <strong className="font-semibold text-[#3A1D18]">Preço temporário para teste</strong> · PRIMEIRA15 é
+                pré-aplicado automaticamente no carrinho para a 1ª compra no Pix (pode ser removido e não é cumulativo).
+                Referência de embalagem 250 g sujeita à confirmação comercial oficial.
               </p>
             </div>
 
@@ -388,8 +369,9 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
             </div>
 
             <p className="mt-3 text-center text-xs text-[#6E5650] sm:text-left sm:text-[13px]">
-              <strong className="font-bold text-[#3A1D18]">Correios Grátis</strong> para todo o Brasil · Pix com aprovação na hora ou{" "}
-              <strong className="font-bold text-[#3A1D18]">cartão em até 5x</strong>.
+              <strong className="font-bold text-[#3A1D18]">Correios Grátis (Econômico · 11 a 14 dias úteis)</strong>{" "}
+              para todo o Brasil · Pix com aprovação na hora ou{" "}
+              <strong className="font-bold text-[#3A1D18]">cartão em até 5x</strong> (preço integral).
             </p>
 
             {/* Benefícios reais da loja */}
@@ -399,7 +381,7 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 7v5l3 2" />
                 </svg>
-                <span>Despacho de {DISPATCH_ORIGIN} em até 24 h úteis após a confirmação</span>
+                <span>Despacho de {DISPATCH_ORIGIN} em até 24 h úteis após a confirmação do pagamento</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <svg className="mt-0.5 size-5 shrink-0 text-[#C21A35]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -407,64 +389,21 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
                   <circle cx="6" cy="17.5" r="1.8" />
                   <circle cx="17" cy="17.5" r="1.8" />
                 </svg>
-                <span>Correios Grátis para todo o Brasil (SEDEX e Expresso opcionais no checkout)</span>
+                <span>
+                  Correios Grátis (Econômico · 11 a 14 dias úteis) para todo o Brasil — SEDEX (R$ 25,45 · 9–12d úteis)
+                  e Expresso (R$ 27,36 · 6–8d úteis) opcionais no checkout
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <svg className="mt-0.5 size-5 shrink-0 text-[#C21A35]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 2.8l4.2 4.2-4.2 4.2L7.8 7zM12 12.8l4.2 4.2-4.2 4.2L7.8 17zM2.8 12L7 7.8l4.2 4.2L7 16.2zM12.8 12L17 7.8l4.2 4.2-4.2 4.2z" />
                 </svg>
-                <span>Pix com 15% OFF automático (PRIMEIRA15) ou Cartão em até 5x</span>
+                <span>
+                  1ª compra no Pix com 15% OFF via PRIMEIRA15 (pré-aplicado · não cumulativo) ou Cartão em até 5x pelo
+                  preço integral
+                </span>
               </li>
             </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 8.5. Quem provou recomenda (Avaliações reais da loja Crocá) */}
-      <section id="avaliacoes" className="border-t border-[#EFDFD6] bg-white py-14 md:py-16" aria-labelledby="titulo-avaliacoes">
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Quem provou recomenda</p>
-            <h2
-              id="titulo-avaliacoes"
-              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#3A1D18] sm:text-4xl"
-              style={{ textWrap: "balance" }}
-            >
-              Nota {STORE_REVIEWS_SUMMARY.rating} em{" "}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
-                {STORE_REVIEWS_SUMMARY.ordersCount}
-              </em>
-              .
-            </h2>
-
-            <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-[#EFDFD6] bg-[#FFF8F1] px-4 py-2 text-xs text-[#6E5650] sm:text-sm">
-              <FiveStars className="size-4" />
-              <strong className="font-extrabold text-[#3A1D18] tabular-nums">{STORE_REVIEWS_SUMMARY.ratingLabel}</strong>
-              <span aria-hidden="true">·</span>
-              <span>{STORE_REVIEWS_SUMMARY.repeatRate}</span>
-            </div>
-          </div>
-
-          <div className="mt-9 grid gap-5 md:grid-cols-3">
-            {STORE_REVIEWS.map((review) => (
-              <figure
-                key={review.author}
-                className="flex flex-col justify-between rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-6"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <FiveStars className="size-3.5" />
-                    <span className="text-xs font-bold text-[#7D6660]">{review.flavor}</span>
-                  </div>
-                  <blockquote className="mt-4 text-[15px] leading-relaxed text-[#3A1D18]">
-                    {review.text}
-                  </blockquote>
-                </div>
-                <figcaption className="mt-5 border-t border-[#EFDFD6] pt-3.5 text-xs text-[#6E5650]">
-                  <strong className="font-bold text-[#3A1D18]">{review.author}</strong> · {review.city} · Compra verificada
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>
@@ -821,7 +760,8 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
             <em className="font-['Lora',Georgia,serif] italic text-[#FDEEF0]">{product.name}</em>?
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#FFF8F1]/80 sm:text-base">
-            Adicione ao carrinho com 15% OFF no Pix usando PRIMEIRA15 ou parcele em até 5x no cartão com Correios Grátis.
+            Adicione ao carrinho com 15% OFF na 1ª compra no Pix usando PRIMEIRA15 ou parcele em até 5x no cartão pelo
+            preço integral, com Correios Grátis (11–14d úteis).
           </p>
           <div className="mt-7">
             <button
@@ -840,7 +780,7 @@ function ProductDetailView({ product }: { product: CatalogProductRecord }) {
         <div className="min-w-0">
           <p className="truncate text-xs font-extrabold text-[#3A1D18]">{product.name}</p>
           <p className="text-xs font-bold tabular-nums text-[#C21A35]">
-            {formatBRL(totalPix)} <span className="font-normal text-[#6E5650]">no Pix (teste)</span>
+            {formatBRL(totalPix)} <span className="font-normal text-[#6E5650]">no Pix c/ PRIMEIRA15 (1ª compra · teste)</span>
           </p>
         </div>
         <button

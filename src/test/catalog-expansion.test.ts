@@ -3,8 +3,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   NEW_PRODUCTS,
-  STORE_REVIEWS,
-  STORE_REVIEWS_SUMMARY,
   computeTestPixPrice,
   findCatalogProductBySlug,
   getRelatedProducts,
@@ -30,17 +28,6 @@ describe("Crocá 10-product catalog expansion", () => {
     expect(NEW_PRODUCTS).toHaveLength(10);
     expect(CATALOG_PRODUCTS).toHaveLength(10);
     expect(NEW_PRODUCTS.map((p) => p.slug)).toEqual(EXPECTED_SLUGS);
-
-    // Verified store reviews (Quem provou recomenda)
-    expect(STORE_REVIEWS_SUMMARY.rating).toBe("4,9");
-    expect(STORE_REVIEWS_SUMMARY.ratingLabel).toBe("4,9 / 5");
-    expect(STORE_REVIEWS_SUMMARY.repeatRate).toBe("98% dizem que comprariam de novo");
-    expect(STORE_REVIEWS).toHaveLength(3);
-    expect(STORE_REVIEWS.map((r) => r.author)).toEqual([
-      "Camila Ferreira",
-      "Rafael Nogueira",
-      "Juliana Prado",
-    ]);
 
     const publicDir = path.resolve(process.cwd(), "public");
     for (const product of NEW_PRODUCTS) {

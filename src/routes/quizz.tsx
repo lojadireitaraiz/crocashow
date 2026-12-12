@@ -21,10 +21,8 @@ import {
   type QuizAnswers,
   type SugarPreference,
 } from "@/lib/quizz";
-import { STORE_REVIEWS, STORE_REVIEWS_SUMMARY } from "@/lib/catalog";
 import {
   DISPATCH_ORIGIN,
-  FREE_SHIPPING_MIN,
   MAX_INSTALLMENTS,
   SHIPPING_METHODS,
   addItem,
@@ -45,13 +43,13 @@ export const Route = createFileRoute("/quizz")({
       {
         name: "description",
         content:
-          "Responda 3 perguntas rápidas e descubra qual sabor de morango liofilizado com chocolate Crocá combina com você. 7 sabores, 250 g, 15% OFF no Pix com PRIMEIRA15 e Correios Grátis.",
+          "Responda 3 perguntas rápidas e descubra qual sabor de morango liofilizado com chocolate Crocá combina com você. 7 sabores, 250 g, 15% OFF na 1ª compra no Pix com PRIMEIRA15 e Correios Grátis (11 a 14 dias úteis).",
       },
       { property: "og:title", content: "Descubra seu Crocá | Diagnóstico de Sabor" },
       {
         property: "og:description",
         content:
-          "Experiência consultiva Crocá: encontre seu sabor ideal de morango crocante com chocolate, monte seu mix de 3 pacotes e finalize com 15% OFF no Pix.",
+          "Experiência consultiva Crocá: encontre seu sabor ideal de morango crocante com chocolate, monte seu mix de 3 pacotes e finalize com 15% OFF na 1ª compra no Pix.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/croca/embalagens/linha-completa.webp?v=3" },
@@ -67,18 +65,6 @@ function formatCepMask(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 8);
   if (digits.length <= 5) return digits;
   return `${digits.slice(0, 5)}-${digits.slice(5)}`;
-}
-
-function FiveStars({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <span className="inline-flex items-center gap-0.5 text-[#C21A35]" aria-hidden="true">
-      {Array.from({ length: 5 }).map((_, idx) => (
-        <svg key={idx} className={className} viewBox="0 0 20 20" fill="currentColor">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.176 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
-        </svg>
-      ))}
-    </span>
-  );
 }
 
 function QuizzFunnelPage() {
@@ -468,17 +454,13 @@ function QuizzFunnelPage() {
                   </button>
                 </div>
 
-                {/* Prova social adjacente */}
+                {/* Condições comerciais transparentes */}
                 <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#EFDFD6] pt-5 text-xs text-[#6E5650] sm:text-[13px]">
-                  <a href="#avaliacoes-quizz" className="inline-flex items-center gap-1.5 font-semibold text-[#3A1D18] hover:text-[#C21A35]">
-                    <FiveStars className="size-3.5" />
-                    <strong className="font-extrabold tabular-nums">{STORE_REVIEWS_SUMMARY.rating}</strong>
-                    <span className="text-[#6E5650]">({STORE_REVIEWS_SUMMARY.shortCount})</span>
-                  </a>
+                  <strong className="font-bold text-[#3A1D18]">7 sabores · 250 g</strong>
                   <span aria-hidden="true">·</span>
-                  <span>15% OFF no Pix (PRIMEIRA15)</span>
+                  <span>15% OFF na 1ª compra no Pix (PRIMEIRA15)</span>
                   <span aria-hidden="true">·</span>
-                  <span>Correios Grátis</span>
+                  <span>Correios Grátis (11–14d úteis)</span>
                 </div>
               </div>
 
@@ -838,14 +820,17 @@ function QuizzFunnelPage() {
                     <span className="text-3xl font-extrabold text-[#C21A35]">
                       {formatBRL(singlePrimaryPix.total)}
                     </span>
-                    <span className="text-xs font-bold text-[#3A1D18]">no Pix com PRIMEIRA15</span>
-                    <span className="text-xs text-[#7D6660] line-through">
-                      {formatBRL(singlePrimaryCard.subtotal)}
-                    </span>
+                    <span className="text-xs font-bold text-[#3A1D18]">no Pix com PRIMEIRA15 (1ª compra)</span>
                   </div>
                   <p className="mt-1 text-xs text-[#6E5650] tabular-nums">
-                    Valor promocional {formatBRL(getFlavorKit(recommendation.primary.kitId).price)} · ou {MAX_INSTALLMENTS}x de{" "}
-                    {formatBRL(singlePrimaryCard.installment)} no cartão
+                    Preço no cartão (integral):{" "}
+                    <span className="line-through">{formatBRL(singlePrimaryCard.subtotal)}</span> (até{" "}
+                    {MAX_INSTALLMENTS}x de {formatBRL(singlePrimaryCard.installment)} sem desconto)
+                  </p>
+                  <p className="mt-1 text-xs text-[#523E39] tabular-nums">
+                    Cálculo: {formatBRL(getFlavorKit(recommendation.primary.kitId).price)} no Pix − 15% (
+                    {formatBRL(singlePrimaryPix.discount)} do PRIMEIRA15, pré-aplicado e não cumulativo) · Sem cupom:{" "}
+                    {formatBRL(getFlavorKit(recommendation.primary.kitId).price)}.
                   </p>
 
                   <button
@@ -858,12 +843,12 @@ function QuizzFunnelPage() {
                 </div>
               </article>
 
-              {/* Opção B: Mix Personalizado de 3 Sabores (750 g + Frete Grátis acima de R$ 97) */}
+              {/* Opção B: Mix Personalizado de 3 Sabores (750 g) */}
               <article className="flex flex-col justify-between rounded-3xl border-2 border-[#C21A35] bg-[#FFF8F1] p-6 shadow-[0_12px_30px_rgb(194_26_53_/_0.1)] sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold text-[#C21A35]">Mais escolhido · Mix 3 sabores</span>
-                    <span className="font-bold text-[#1E7A4C]">750 g · Frete Grátis liberado</span>
+                    <span className="font-extrabold text-[#C21A35]">Mix 3 sabores · 3 pacotes</span>
+                    <span className="font-bold text-[#1E7A4C]">750 g · Correios Grátis (11–14d úteis)</span>
                   </div>
 
                   <h2 className="mt-2.5 text-xl font-extrabold text-[#3A1D18] sm:text-2xl">
@@ -952,17 +937,18 @@ function QuizzFunnelPage() {
                     <span className="text-3xl font-extrabold text-[#C21A35]">
                       {formatBRL(mixPixSummary.total)}
                     </span>
-                    <span className="text-xs font-bold text-[#3A1D18]">no Pix (3 pacotes · 750 g)</span>
-                    <span className="text-xs text-[#7D6660] line-through">
-                      {formatBRL(mixCardSummary.subtotal)}
+                    <span className="text-xs font-bold text-[#3A1D18]">
+                      no Pix com PRIMEIRA15 (1ª compra · 750 g)
                     </span>
                   </div>
+                  <p className="mt-1 text-xs text-[#6E5650] tabular-nums">
+                    Preço no cartão (integral):{" "}
+                    <span className="line-through">{formatBRL(mixCardSummary.subtotal)}</span> ({MAX_INSTALLMENTS}x de{" "}
+                    {formatBRL(mixCardSummary.installment)} sem juros)
+                  </p>
                   <p className="mt-1 text-xs text-[#523E39] tabular-nums">
-                    <strong className="font-bold text-[#1E7A4C]">
-                      Economize {formatBRL(Math.max(0, mixCardSummary.subtotal - mixPixSummary.total))}
-                    </strong>{" "}
-                    · Frete grátis acima de {formatBRL(FREE_SHIPPING_MIN)} · ou {MAX_INSTALLMENTS}x de{" "}
-                    {formatBRL(mixCardSummary.installment)} no cartão
+                    Cálculo: {formatBRL(mixPixSummary.subtotal)} no Pix − 15% ({formatBRL(mixPixSummary.discount)}) · Sem
+                    cupom: {formatBRL(mixPixSummary.subtotal)} · Correios Grátis (11–14d úteis)
                   </p>
 
                   <button
@@ -1033,10 +1019,16 @@ function QuizzFunnelPage() {
                         </div>
 
                         <div className="mt-4 border-t border-[#EFDFD6] pt-3">
-                          <div className="flex items-baseline gap-2 tabular-nums">
-                            <span className="text-lg font-extrabold text-[#C21A35]">{formatBRL(pixUnit)}</span>
-                            <span className="text-[11px] font-semibold text-[#3A1D18]">no Pix</span>
-                            <span className="text-[11px] text-[#7D6660] line-through">{formatBRL(kit.oldPrice)}</span>
+                          <div className="tabular-nums">
+                            <span className="block text-[11px] text-[#7D6660]">
+                              Cartão: <span className="line-through">{formatBRL(kit.oldPrice)}</span>
+                            </span>
+                            <div className="flex items-baseline gap-1.5">
+                              <span className="text-lg font-extrabold text-[#C21A35]">{formatBRL(pixUnit)}</span>
+                              <span className="text-[11px] font-semibold text-[#3A1D18]">
+                                no Pix (PRIMEIRA15 · 1ª compra)
+                              </span>
+                            </div>
                           </div>
                           <button
                             type="button"
@@ -1183,7 +1175,7 @@ function QuizzFunnelPage() {
                         Que tal aproveitar e montar seu mix com 3 sabores?
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-[#523E39] sm:text-sm">
-                        Assim você conhece diferentes combinações (750 g) e ultrapassa {formatBRL(FREE_SHIPPING_MIN)} para aproveitar o frete grátis da loja.
+                        Assim você conhece 3 combinações diferentes (750 g), já com Correios Grátis (Envio Econômico · 11 a 14 dias úteis) garantido em qualquer pedido.
                       </p>
                       <button
                         type="button"
@@ -1274,16 +1266,16 @@ function QuizzFunnelPage() {
                     <span>{formatBRL(finalPixSummary.subtotal)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#1E7A4C]">
-                    <span>Desconto Pix (PRIMEIRA15 · 15% OFF)</span>
+                    <span>Desconto 1ª compra Pix (PRIMEIRA15 · 15% OFF)</span>
                     <span className="font-bold">− {formatBRL(finalPixSummary.discount)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#523E39]">
                     <span>Frete estimado</span>
                     <span className="font-semibold text-[#1E7A4C]">
                       {finalPixSummary.shipping === null
-                        ? "Correios Grátis no checkout"
+                        ? "Correios Grátis (11–14d úteis)"
                         : finalPixSummary.shipping === 0
-                          ? "Grátis"
+                          ? "Grátis (11–14d úteis)"
                           : formatBRL(finalPixSummary.shipping)}
                     </span>
                   </div>
@@ -1295,7 +1287,8 @@ function QuizzFunnelPage() {
                     </span>
                   </div>
                   <p className="text-right text-xs text-[#6E5650]">
-                    ou {MAX_INSTALLMENTS}x de {formatBRL(finalCardSummary.installment)} no cartão de crédito
+                    PRIMEIRA15 pré-aplicado (não cumulativo) · Cartão integral: {MAX_INSTALLMENTS}x de{" "}
+                    {formatBRL(finalCardSummary.installment)} ({formatBRL(finalCardSummary.subtotal)})
                   </p>
                 </div>
 
@@ -1499,53 +1492,6 @@ function QuizzFunnelPage() {
                 })}
               </ol>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Quem provou recomenda (Avaliações reais da loja) */}
-      <section id="avaliacoes-quizz" className="bg-white py-14 md:py-16" aria-labelledby="quizz-reviews-title">
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Quem provou recomenda</p>
-            <h2
-              id="quizz-reviews-title"
-              className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#3A1D18] sm:text-4xl"
-            >
-              Nota {STORE_REVIEWS_SUMMARY.rating} em{" "}
-              <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#C21A35]">
-                {STORE_REVIEWS_SUMMARY.ordersCount}
-              </em>
-              .
-            </h2>
-            <p className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-[#6E5650] sm:text-sm">
-              <FiveStars className="size-4" />
-              <strong className="font-extrabold text-[#3A1D18] tabular-nums">{STORE_REVIEWS_SUMMARY.ratingLabel}</strong>
-              <span aria-hidden="true">·</span>
-              <span>{STORE_REVIEWS_SUMMARY.repeatRate}</span>
-            </p>
-          </div>
-
-          <div className="mt-9 grid gap-5 md:grid-cols-3">
-            {STORE_REVIEWS.map((review) => (
-              <figure
-                key={review.author}
-                className="flex flex-col justify-between rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-6"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <FiveStars className="size-3.5" />
-                    <span className="text-xs font-bold text-[#7D6660]">{review.flavor}</span>
-                  </div>
-                  <blockquote className="mt-4 text-[15px] leading-relaxed text-[#3A1D18]">
-                    {review.text}
-                  </blockquote>
-                </div>
-                <figcaption className="mt-5 border-t border-[#EFDFD6] pt-3.5 text-xs text-[#6E5650]">
-                  <strong className="font-bold text-[#3A1D18]">{review.author}</strong> · {review.city} · Compra verificada
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>

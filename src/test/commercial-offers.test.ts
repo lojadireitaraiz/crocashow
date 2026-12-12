@@ -143,17 +143,21 @@ describe("isolated HTML injector", () => {
 });
 
 describe("mobile CRO storefront & lean cart drawer", () => {
-  it("renders 4.9 social proof, aligned Pix/Card/Correios copy, always-visible mobile buybar, no pack selector, and no intrusive cookie banner", async () => {
+  it("renders aligned Pix/Card/Correios copy, explicit PRIMEIRA15 breakdown, always-visible mobile buybar, no unverified 4.9/avaliacoes, and no intrusive cookie banner", async () => {
     const mod = await import("@/site/index.html?raw");
     const html = mod.default;
 
     expect(html).not.toContain("data-pack-picker");
     expect(html).not.toContain("Quantos pacotes");
-    expect(html).toContain("4,9");
-    expect(html).toContain('id="avaliacoes"');
+    expect(html).not.toContain("4,9");
+    expect(html).not.toContain('id="avaliacoes"');
+    expect(html).not.toContain("1.280");
+    expect(html).not.toContain("98%");
     expect(html).toContain("Correios Grátis");
+    expect(html).toContain("11 a 14 dias úteis");
     expect(html).toContain("5x");
     expect(html).toContain("PRIMEIRA15");
+    expect(html).toContain("R$ 38,24 no Pix − 15%");
     expect(html).toContain('class="buybar is-visible"');
     expect(html).not.toContain("data-cookie");
     expect(html).not.toContain("No momento, aceitamos Pix");

@@ -19,10 +19,8 @@ import {
   type NovidasPackIntent,
   type NovidasSensation,
 } from "@/lib/novidas";
-import { STORE_REVIEWS, STORE_REVIEWS_SUMMARY } from "@/lib/catalog";
 import {
   DISPATCH_ORIGIN,
-  FREE_SHIPPING_MIN,
   MAX_INSTALLMENTS,
   SHIPPING_METHODS,
   addItem,
@@ -43,13 +41,13 @@ export const Route = createFileRoute("/novidas")({
       {
         name: "description",
         content:
-          "Responda 4 perguntas rápidas e descubra qual dos 7 sabores de morango liofilizado com chocolate Crocá foi feito para o seu paladar. Mix de 3 sabores com Frete Grátis acima de R$ 97.",
+          "Responda 4 perguntas rápidas e descubra qual dos 7 sabores de morango liofilizado com chocolate Crocá combina com você. Correios Grátis (11 a 14 dias úteis) e 15% OFF no Pix na 1ª compra com PRIMEIRA15.",
       },
       { property: "og:title", content: "Descubra seu Crocá Ideal | Consultoria de Sabor" },
       {
         property: "og:description",
         content:
-          "Experiência sensorial Crocá: encontre sua combinação ideal entre os 7 sabores e desbloqueie Frete Grátis no Mix de 3 pacotes.",
+          "Experiência sensorial Crocá: encontre sua combinação ideal entre os 7 sabores com Correios Grátis (11 a 14 dias úteis) e 15% OFF no Pix na 1ª compra.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/croca/video/estalo-poster.webp?v=2" },
@@ -91,18 +89,6 @@ function formatCepMask(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 8);
   if (digits.length <= 5) return digits;
   return `${digits.slice(0, 5)}-${digits.slice(5)}`;
-}
-
-function FiveStars({ className = "size-3.5" }: { className?: string }) {
-  return (
-    <span className="inline-flex items-center gap-0.5 text-[#C21A35]" aria-hidden="true">
-      {Array.from({ length: 5 }).map((_, idx) => (
-        <svg key={idx} className={className} viewBox="0 0 20 20" fill="currentColor">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.176 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
-        </svg>
-      ))}
-    </span>
-  );
 }
 
 function ConsultantHeader({ prompt }: { prompt: string }) {
@@ -568,14 +554,13 @@ function NovidasFunnelPage() {
                   </a>
                 </div>
 
-                {/* Prova social rápida da Home logo abaixo do CTA */}
+                {/* Condições comerciais transparentes logo abaixo do CTA */}
                 <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[#FFF8F1]/85 sm:text-sm">
-                  <FiveStars className="size-4" />
-                  <strong className="font-extrabold text-white tabular-nums">{STORE_REVIEWS_SUMMARY.rating} / 5</strong>
+                  <span>Correios Grátis (11–14d úteis)</span>
                   <span aria-hidden="true">·</span>
-                  <span>{STORE_REVIEWS_SUMMARY.ordersCount}</span>
+                  <span>15% OFF no Pix na 1ª compra (PRIMEIRA15)</span>
                   <span aria-hidden="true">·</span>
-                  <span>{STORE_REVIEWS_SUMMARY.repeatRate}</span>
+                  <span>Despacho de SP em 24 h úteis</span>
                 </div>
               </div>
 
@@ -810,7 +795,7 @@ function NovidasFunnelPage() {
                     <div className="flex-1">
                       {opt.highlight && (
                         <p className="text-xs font-extrabold tracking-[0.06em] text-[#1E7A4C]">
-                          {opt.highlight} · 750 g · Frete Grátis
+                          {opt.highlight} · Correios Grátis
                         </p>
                       )}
                       <span className="mt-1 block text-base font-extrabold text-[#3A1D18] sm:text-lg">
@@ -939,26 +924,28 @@ function NovidasFunnelPage() {
 
                     <div className="mt-6 rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-4 sm:p-5">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                        <span className="text-3xl font-extrabold text-[#3A1D18]">
-                          {formatBRL(primaryKit.price)}
+                        <span className="text-3xl font-extrabold text-[#C21A35]">
+                          {formatBRL(singlePix.total)}
                         </span>
-                        <span className="text-xs font-bold text-[#6E5650]">Pacote de 250 g</span>
-                        <span className="text-xs text-[#7D6660] line-through">
-                          {formatBRL(singleCard.subtotal)}
+                        <span className="text-xs font-bold text-[#3A1D18]">
+                          no Pix com PRIMEIRA15 (1ª compra · 250 g)
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs text-[#523E39] tabular-nums sm:text-[13px]">
-                        <strong className="font-bold text-[#1E7A4C]">
-                          {formatBRL(singlePix.total)} no Pix
-                        </strong>{" "}
-                        com cupom PRIMEIRA15 aplicado automaticamente · ou {MAX_INSTALLMENTS}x de{" "}
-                        {formatBRL(singleCard.installment)} no cartão
+                      <p className="mt-1 text-xs text-[#6E5650] tabular-nums">
+                        Preço no cartão (integral):{" "}
+                        <span className="line-through">{formatBRL(singleCard.subtotal)}</span> (até{" "}
+                        {MAX_INSTALLMENTS}x de {formatBRL(singleCard.installment)} sem desconto)
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#523E39] tabular-nums sm:text-[13px]">
+                        <strong className="font-bold text-[#1E7A4C]">Cálculo:</strong>{" "}
+                        {formatBRL(primaryKit.price)} no Pix − 15% ({formatBRL(singlePix.discount)} do PRIMEIRA15,
+                        pré-aplicado e não cumulativo) = {formatBRL(singlePix.total)}. Sem cupom: {formatBRL(primaryKit.price)} no Pix.
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#F3E6DE] pt-4 text-xs text-[#6E5650]">
-                    <span>Quer ver o mix com Frete Grátis abaixo?</span>
+                    <span>Prefere variar sabores? Veja o Mix de 3 pacotes abaixo.</span>
                     <button
                       type="button"
                       onClick={() => advanceStep(1, 480)}
@@ -971,15 +958,15 @@ function NovidasFunnelPage() {
               </div>
             </section>
 
-            {/* 2. Bloco de Upgrade Inteligente — Seu Mix Recomendado (Frete Grátis Liberado) */}
+            {/* 2. Bloco de Upgrade — Seu Mix Recomendado de 3 Sabores */}
             <section className="border-t border-[#EFDFD6] bg-[#FDEEF0] py-12 md:py-16" aria-labelledby="novidas-mix-title">
               <div className="mx-auto max-w-[1040px] px-4 sm:px-6">
                 <div className="rounded-3xl border-2 border-[#1E7A4C] bg-white p-5 shadow-[0_14px_36px_rgb(30_122_76_/_0.12)] sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-extrabold tracking-[0.06em] text-[#1E7A4C]">
-                      Upgrade inteligente · Frete Grátis liberado
+                      Mix 3 sabores · 3 pacotes (750 g)
                     </span>
-                    <span className="font-bold tabular-nums text-[#6E5650]">3 pacotes · 750 g</span>
+                    <span className="font-bold tabular-nums text-[#6E5650]">Correios Grátis (11–14d úteis)</span>
                   </div>
 
                   <h2
@@ -988,24 +975,21 @@ function NovidasFunnelPage() {
                   >
                     Seu Mix Recomendado{" "}
                     <em className="font-['Lora',Georgia,serif] font-semibold italic text-[#1E7A4C]">
-                      com Frete Grátis
+                      de 3 Sabores
                     </em>
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#523E39]">
                     Unimos o seu sabor principal a 2 sabores complementares para o seu paladar. Clique em qualquer pacote para trocar entre os 7 sabores da loja.
                   </p>
 
-                  {/* Barra de progresso visual de Frete Grátis */}
+                  {/* Condição unificada de envio */}
                   <div className="mt-5 rounded-2xl border border-[#1E7A4C]/25 bg-[#1E7A4C]/[0.06] p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#1E7A4C] sm:text-sm">
-                      <span>
-                        Você atingiu {formatBRL(mixSummary.subtotal)} (acima de {formatBRL(FREE_SHIPPING_MIN)}) — Frete Grátis garantido!
-                      </span>
-                      <span className="tabular-nums">100%</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1E7A4C]/15">
-                      <div className="h-full w-full rounded-full bg-[#1E7A4C]" />
-                    </div>
+                    <p className="text-xs font-extrabold text-[#1E7A4C] sm:text-sm">
+                      Correios Grátis (Envio Econômico · 11 a 14 dias úteis) para todo o Brasil em qualquer pedido.
+                    </p>
+                    <p className="mt-1 text-xs text-[#523E39]">
+                      Opções pagas SEDEX (R$ 25,45 · 9–12d úteis) e Expresso (R$ 27,36 · 6–8d úteis) disponíveis no checkout. Despacho de {DISPATCH_ORIGIN} em até 24 h úteis.
+                    </p>
                   </div>
 
                   {/* 3 Slots Visuais Editáveis */}
@@ -1108,19 +1092,24 @@ function NovidasFunnelPage() {
                     </div>
                   )}
 
-                  {/* CTAs de Alta Conversão */}
+                  {/* CTAs com preços transparentes */}
                   <div className="mt-7 border-t border-[#F3E6DE] pt-6 text-center">
                     <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 tabular-nums">
                       <span className="text-3xl font-extrabold text-[#1E7A4C] sm:text-4xl">
-                        {formatBRL(mixSummary.subtotal)}
+                        {formatBRL(mixSummary.total)}
                       </span>
                       <span className="text-sm font-bold text-[#3A1D18]">
-                        ({formatBRL(mixSummary.total)} no Pix com PRIMEIRA15)
+                        no Pix com PRIMEIRA15 (1ª compra)
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-[#6E5650] tabular-nums sm:text-sm">
-                      Economize até {formatBRL(Math.max(0, mixCardSummary.subtotal - mixSummary.total))} no Pix · ou{" "}
-                      {MAX_INSTALLMENTS}x de {formatBRL(mixCardSummary.installment)} no cartão
+                      Cálculo: {formatBRL(mixSummary.subtotal)} no Pix − 15% ({formatBRL(mixSummary.discount)}) ={" "}
+                      {formatBRL(mixSummary.total)} · Sem cupom: {formatBRL(mixSummary.subtotal)} no Pix
+                    </p>
+                    <p className="mt-1 text-xs text-[#6E5650] tabular-nums">
+                      Preço no cartão (integral):{" "}
+                      <span className="line-through">{formatBRL(mixCardSummary.subtotal)}</span> ·{" "}
+                      {MAX_INSTALLMENTS}x de {formatBRL(mixCardSummary.installment)} sem juros
                     </p>
 
                     <button
@@ -1128,7 +1117,7 @@ function NovidasFunnelPage() {
                       onClick={() => openHumanizedDrawerWith(mixCartItems)}
                       className="mt-5 inline-flex h-14 w-full max-w-xl items-center justify-center rounded-full bg-[#1E7A4C] px-7 text-sm font-extrabold tracking-[0.02em] text-white shadow-[0_12px_28px_rgb(30_122_76_/_0.28)] transition-all hover:bg-[#16623C] active:scale-[0.99] sm:text-base"
                     >
-                      Garantir meu mix com frete grátis — {formatBRL(mixSummary.subtotal)}
+                      Quero meu mix de 3 sabores — {formatBRL(mixSummary.total)} no Pix
                     </button>
 
                     <div className="mt-4">
@@ -1137,7 +1126,7 @@ function NovidasFunnelPage() {
                         onClick={() => openHumanizedDrawerWith([{ id: result.primary.kitId, qty: 1 }])}
                         className="text-sm font-bold text-[#6E5650] underline decoration-[#D8C1B6] underline-offset-4 transition-colors hover:text-[#C21A35] hover:decoration-[#C21A35]"
                       >
-                        Levar apenas 1 pacote de {result.primary.name} por {formatBRL(primaryKit.price)} ({formatBRL(singlePix.total)} no Pix)
+                        Levar apenas 1 pacote de {result.primary.name} por {formatBRL(singlePix.total)} no Pix (1ª compra · s/ cupom {formatBRL(primaryKit.price)})
                       </button>
                     </div>
                   </div>
@@ -1230,59 +1219,23 @@ function NovidasFunnelPage() {
               </div>
             </section>
 
-            {/* Avaliações reais da Home + Selos de Compra Segura */}
-            <section className="bg-white py-14 md:py-16" aria-labelledby="novidas-reviews-title">
+            {/* Condições de envio, pagamento e garantia */}
+            <section className="bg-white py-12 md:py-14" aria-label="Condições da loja">
               <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-                <div className="mx-auto max-w-2xl text-center">
-                  <p className="text-xs font-bold tracking-[0.08em] text-[#C21A35]">Quem provou recomenda</p>
-                  <h2 id="novidas-reviews-title" className="mt-2 text-2xl font-extrabold text-[#3A1D18] sm:text-3xl">
-                    Nota {STORE_REVIEWS_SUMMARY.rating} em {STORE_REVIEWS_SUMMARY.ordersCount}.
-                  </h2>
-                  <p className="mt-2 flex items-center justify-center gap-2 text-xs text-[#6E5650] sm:text-sm">
-                    <FiveStars className="size-3.5" />
-                    <strong className="text-[#3A1D18]">{STORE_REVIEWS_SUMMARY.ratingLabel}</strong>
-                    <span aria-hidden="true">·</span>
-                    <span>{STORE_REVIEWS_SUMMARY.repeatRate}</span>
-                  </p>
-                </div>
-
-                <div className="mt-8 grid gap-5 md:grid-cols-3">
-                  {STORE_REVIEWS.map((review) => (
-                    <figure
-                      key={review.author}
-                      className="flex flex-col justify-between rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-6"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <FiveStars className="size-3.5" />
-                          <span className="text-xs font-bold text-[#7D6660]">{review.flavor}</span>
-                        </div>
-                        <blockquote className="mt-4 text-sm leading-relaxed text-[#3A1D18] sm:text-[15px]">
-                          {review.text}
-                        </blockquote>
-                      </div>
-                      <figcaption className="mt-5 border-t border-[#EFDFD6] pt-3 text-xs text-[#6E5650]">
-                        <strong className="font-bold text-[#3A1D18]">{review.author}</strong> · {review.city} · Compra verificada
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-
-                {/* Selos de compra segura */}
-                <div className="mt-10 grid gap-3 border-t border-[#EFDFD6] pt-8 text-center text-xs text-[#523E39] sm:grid-cols-3 sm:text-sm">
-                  <p>
+                <div className="grid gap-4 text-center text-xs text-[#523E39] sm:grid-cols-3 sm:text-sm">
+                  <p className="rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-5">
                     <strong className="block font-extrabold text-[#3A1D18]">Despacho em até 24 h úteis</strong>
-                    Saindo de {DISPATCH_ORIGIN} com código de rastreio
+                    Saída de {DISPATCH_ORIGIN} com Correios Grátis (11–14d úteis) e código de rastreio
                   </p>
-                  <p>
-                    <strong className="block font-extrabold text-[#3A1D18]">Pagamento 100% seguro</strong>
-                    Pix com 15% OFF automático ou Cartão em até 5x
+                  <p className="rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-5">
+                    <strong className="block font-extrabold text-[#3A1D18]">Pagamento transparente</strong>
+                    Pix com 15% OFF na 1ª compra (PRIMEIRA15, pré-aplicado) ou Cartão integral em até 5x
                   </p>
-                  <p>
-                    <strong className="block font-extrabold text-[#3A1D18]">Garantia de satisfação Crocá</strong>
+                  <p className="rounded-2xl border border-[#EFDFD6] bg-[#FFF8F1] p-5">
+                    <strong className="block font-extrabold text-[#3A1D18]">Trocas e devoluções</strong>
                     Atendimento humano e{" "}
                     <a href="/garantia" className="font-semibold text-[#C21A35] underline underline-offset-2">
-                      troca facilitada
+                      política clara de garantia
                     </a>
                   </p>
                 </div>
@@ -1326,25 +1279,14 @@ function NovidasFunnelPage() {
               </button>
             </div>
 
-            {/* Progresso Frete Grátis dentro do Drawer */}
+            {/* Condição unificada de frete dentro do Drawer */}
             <div className="border-b border-[#EFDFD6] bg-[#FDEEF0]/60 px-5 py-3">
-              {drawerPixSummary.freeShipping ? (
-                <p className="text-xs font-extrabold text-[#1E7A4C]">
-                  Frete Grátis garantido! Seu pedido ultrapassou {formatBRL(FREE_SHIPPING_MIN)}.
-                </p>
-              ) : (
-                <p className="text-xs font-semibold text-[#3A1D18]">
-                  Faltam <strong className="font-extrabold text-[#C21A35] tabular-nums">{formatBRL(drawerPixSummary.remainingForFree)}</strong> para liberar Frete Grátis acima de {formatBRL(FREE_SHIPPING_MIN)}.
-                </p>
-              )}
-              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white">
-                <div
-                  className={`h-full rounded-full transition-all duration-300 ${
-                    drawerPixSummary.freeShipping ? "bg-[#1E7A4C]" : "bg-[#C21A35]"
-                  }`}
-                  style={{ width: `${Math.round(drawerPixSummary.progress * 100)}%` }}
-                />
-              </div>
+              <p className="text-xs font-extrabold text-[#1E7A4C]">
+                Correios Grátis (Envio Econômico · 11 a 14 dias úteis) em qualquer pedido para todo o Brasil.
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#523E39]">
+                Opções pagas SEDEX e Expresso disponíveis abaixo após informar o CEP.
+              </p>
             </div>
 
             {/* Conteúdo rolável */}
@@ -1494,7 +1436,7 @@ function NovidasFunnelPage() {
                   <span>{formatBRL(drawerPixSummary.subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-[#1E7A4C]">
-                  <span>Cupom PRIMEIRA15 (15% OFF Pix)</span>
+                  <span>Cupom PRIMEIRA15 (15% OFF · 1ª compra Pix)</span>
                   <span className="font-bold">− {formatBRL(drawerPixSummary.discount)}</span>
                 </div>
                 <div className="flex items-baseline justify-between border-t border-[#F3E6DE] pt-2 text-sm">
@@ -1504,7 +1446,8 @@ function NovidasFunnelPage() {
                   </strong>
                 </div>
                 <p className="text-right text-[11px] text-[#6E5650]">
-                  ou {MAX_INSTALLMENTS}x de {formatBRL(drawerCardSummary.installment)} no cartão
+                  PRIMEIRA15 pré-aplicado (não cumulativo) · Cartão integral: {MAX_INSTALLMENTS}x de{" "}
+                  {formatBRL(drawerCardSummary.installment)} ({formatBRL(drawerCardSummary.subtotal)})
                 </p>
               </div>
 

@@ -665,7 +665,8 @@ function CheckoutPage() {
                       </>
                     ) : (
                       <>
-                        De <s>{formatBRL(BUMP.oldPrice)}</s> por <strong className="text-success">{formatBRL(BUMP.price)}</strong>. Experimente o sabor de cacau rubi.
+                        Cartão: <s>{formatBRL(BUMP.oldPrice)}</s> · no Pix:{" "}
+                        <strong className="text-success">{formatBRL(BUMP.price)}</strong>. Experimente o sabor de cacau rubi.
                       </>
                     )}
                   </span>

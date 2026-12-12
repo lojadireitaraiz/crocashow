@@ -71,11 +71,17 @@
       el.textContent = brl(current.oldTotal);
       if (animate) retrigger(el, "is-ticking");
     });
+    $$("[data-price-breakdown]").forEach((el) => {
+      el.textContent = `Cálculo: ${brl(current.promoSubtotal)} no Pix − 15% (${brl(current.pixDiscount)} do cupom PRIMEIRA15) = ${brl(current.pixTotal)}. O cupom já vai pré-aplicado no carrinho (válido na 1ª compra, exclusivo no Pix, removível e não cumulativo).`;
+    });
+    $$("[data-price-pix-base]").forEach((el) => {
+      el.textContent = `Sem cupom ou a partir da 2ª compra: ${brl(current.promoSubtotal)} no Pix`;
+    });
     $$("[data-price-save]").forEach((el) => {
       el.textContent = `Economize ${brl(current.savings)}`;
     });
     $$("[data-price-card]").forEach((el) => {
-      el.textContent = `ou ${CARD_INSTALLMENTS}x de ${brl(current.cardInstallment)} no cartão`;
+      el.textContent = `Cartão integral: até ${CARD_INSTALLMENTS}x de ${brl(current.cardInstallment)} sem juros (${brl(current.oldTotal)})`;
     });
 
     // Keep all 3 pack cards accurate for the active flavor's full price
@@ -92,7 +98,7 @@
         : `Comprar ${activePacks} ${packWord}`;
     }
     $$("[data-buybar-meta]").forEach((el) => {
-      el.textContent = `${grams} g · ${brl(current.pixTotal)} no Pix`;
+      el.textContent = `${grams} g · ${brl(current.pixTotal)} no Pix (1ª compra c/ PRIMEIRA15) · Correios Grátis`;
     });
   }
 

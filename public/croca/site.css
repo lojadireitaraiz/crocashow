@@ -114,8 +114,10 @@ p { margin: 0 0 var(--sp-4); }
 .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
 .price__now { font: 800 2.2rem/1 var(--font-body); color: var(--color-primary); letter-spacing: -.02em; }
 .price__pix-label { font: 700 .95rem/1 var(--font-body); color: var(--color-success); }
-.price__old { color: var(--color-muted); text-decoration: line-through; font-size: .95rem; }
-.price__detail { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; font-size: .82rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.price__old-wrap { color: var(--color-muted); font-size: .88rem; }
+.price__old { color: var(--color-muted); text-decoration: line-through; font-size: .92rem; }
+.price__detail { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; font-size: .82rem; color: var(--color-text); line-height: 1.45; font-variant-numeric: tabular-nums; }
+.price__detail--alt { color: var(--color-muted); font-size: .8rem; margin-top: 4px; }
 .price__save { color: var(--color-success); font-weight: 700; }
 
 .picker__label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 700; font-size: .9rem; margin-bottom: 10px; }

@@ -129,20 +129,20 @@ export const NOVIDAS_Q4_OPTIONS: {
   {
     value: "mix-3",
     title: "Quero montar meu Mix Completo (3 sabores)",
-    subtitle: "Mais vantajoso · Desbloqueia Frete Grátis acima de R$ 97",
-    highlight: "Mais escolhido",
+    subtitle: "3 pacotes de 250 g (750 g) para provar sabores diferentes · Correios Grátis (11–14d úteis)",
+    highlight: "Mix 3 sabores · 750 g",
   },
   {
     value: "single-1",
     title: "Quero começar com 1 sabor certeiro (250g)",
-    subtitle: "Ideal para experimentar meu perfil.",
+    subtitle: "Ideal para experimentar meu perfil · Correios Grátis (11–14d úteis).",
   },
 ];
 
 export const NOVIDAS_ANALYSIS_STEPS = [
   "Analisando suas preferências de cacau e contraste...",
   "Selecionando entre os 7 sabores artesanais da Crocá...",
-  "Verificando disponibilidade de envio e condição de Frete Grátis...",
+  "Calculando opções de envio saindo de São Paulo - SP...",
 ] as const;
 
 export const NOVIDAS_LYOPHILIZATION_PILLARS = [

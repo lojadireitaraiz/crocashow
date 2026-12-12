@@ -53,7 +53,7 @@ export function mountRecommendationsSection(afterSectionEl) {
               <span class="eyebrow" style="margin-bottom:6px">Recomendações para combinar</span>
               <h2 id="titulo-recomendacoes-cm">Combina com o seu Crocá <em>${esc(activeFlavor?.title || "Ao Leite")}</em></h2>
             </div>
-            <p style="margin:0;font-size:.88rem;color:var(--color-muted)">Adicione 3 pacotes no total e libere frete grátis automaticamente.</p>
+            <p style="margin:0;font-size:.88rem;color:var(--color-muted)">Todos os pedidos têm Correios Grátis (Econômico · 11 a 14 dias úteis).</p>
           </div>
           <div class="cm-recs-grid">${cards}</div>
         </div>
